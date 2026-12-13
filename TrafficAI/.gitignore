@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.cache/
+cache/
+data/snapshots/*
+!data/snapshots/.gitkeep
+screenshots/*
+!screenshots/.gitkeep
+results/*
+!results/.gitkeep
+geospatial/output/*
+!geospatial/output/.gitkeep

@@ -1,0 +1,7 @@
+-r requirements.txt
+osmnx>=2,<3
+geopandas>=1,<2
+networkx>=3,<4
+pandas>=2.2,<3
+folium>=0.17,<1
+shapely>=2,<3

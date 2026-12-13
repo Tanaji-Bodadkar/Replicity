@@ -1,0 +1,41 @@
+[project]
+name = "transportation-network-api"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.30,<1",
+  "sqlalchemy>=2.0,<3",
+  "python-multipart>=0.0.18,<1",
+]
+
+[project.optional-dependencies]
+data = [
+  "numpy>=2.0,<3",
+  "pandas>=2.2,<3",
+  "pyarrow>=18,<25",
+]
+geo = [
+  "osmnx>=2,<3",
+  "geopandas>=1,<2",
+  "folium>=0.17,<1",
+]
+vision = [
+  "numpy>=2.0,<3",
+  "opencv-python>=4.10,<5",
+]
+test = [
+  "pytest>=8,<9",
+  "httpx>=0.27,<1",
+  "pillow>=10,<13",
+]
+ml = [
+  "xgboost>=2,<4",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

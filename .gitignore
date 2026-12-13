@@ -1,0 +1,16 @@
+.env
+**/.env
+.venv/
+__pycache__/
+**/.pytest_cache/
+*.py[cod]
+*.egg-info/
+*.log
+*.db
+apps/api/.test-data/
+node_modules/
+dist/
+data/raw/*.csv
+data/raw/*.h5
+data/raw/*.pkl
+data/processed/
