@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' argus: data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self' argus:">
+  <title>Replicity | Argus</title>
+  <link rel="stylesheet" href="node_modules/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <img src="assets/wordmark-white.png" alt="Replicity">
+      <span class="sep"></span>
+      <span class="product">ARGUS</span>
+      <span class="tag">Congestion intelligence</span>
+    </div>
+    <button id="homeBtn" class="tb-icon home-btn" title="All projects (Ctrl+Shift+H)" aria-label="All projects"></button>
+    <button id="projBtn" class="proj-btn" title="Projects"></button>
+    <div class="spacer"></div>
+    <div id="capPill" class="cap-pill" title="Capture status - open Capture"></div>
+    <button id="exportBtn" class="tb-btn2" title="Export data, GIS layers, video, boundary or the whole project"></button>
+    <button id="chatToggle" class="tb-btn" title="Show or hide Ask Argus"></button>
+    <button id="settingsBtn" class="tb-icon" title="Settings"></button>
+  </header>
+  <div id="body">
+    <nav id="rail"></nav>
+    <main id="main">
+      <section id="view-dashboard" class="view"></section>
+      <section id="view-network" class="view"></section>
+      <section id="view-map" class="view"></section>
+      <section id="view-hotspots" class="view"></section>
+      <section id="view-wards" class="view"></section>
+      <section id="view-links" class="view"></section>
+      <section id="view-capture" class="view"></section>
+      <section id="view-gallery" class="view"></section>
+      <section id="view-validation" class="view"></section>
+    </main>
+    <aside id="chat"></aside>
+  </div>
+  <footer id="timebar"></footer>
+
+  <script src="node_modules/leaflet/dist/leaflet.js"></script>
+  <!-- shared with the main process: study-area geometry and coordinate parsing -->
+  <script src="src/aoi.js"></script>
+  <script src="src/coords.js"></script>
+  <script src="src/charts.js"></script>
+  <script src="src/dashcharts.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/spot.js"></script>
+  <script src="js/mapsearch.js"></script>
+  <script src="js/aoieditor.js"></script>
+  <script src="js/mapview.js"></script>
+  <script src="js/hotspots.js"></script>
+  <script src="js/captureview.js"></script>
+  <script src="js/exportui.js"></script>
+  <script src="js/wards.js"></script>
+  <script src="js/linkviews.js"></script>
+  <script src="js/linksview.js"></script>
+  <script src="js/extlinks.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/newproject.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/manual.js"></script>
+</body>
+</html>
