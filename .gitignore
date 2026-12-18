@@ -14,3 +14,4 @@ data/raw/*.csv
 data/raw/*.h5
 data/raw/*.pkl
 data/processed/
+/Replicity Argus_v2.4/Replicity-Argus-0.1-Windows-x64/

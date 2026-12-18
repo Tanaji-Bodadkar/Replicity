@@ -1,0 +1,32 @@
+{
+  "name": "replicity-argus-workspace",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Build, test and packaging workspace for Replicity | Argus (the application itself lives in app/).",
+  "author": "Replicity",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "node scripts/install-app-deps.js",
+    "start": "node scripts/run-electron.js app",
+    "start:debug": "node scripts/run-electron.js app --enable-logging --inspect=9229",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "node --test \"test/unit/*.test.js\"",
+    "test:integration": "node scripts/run-electron.js test/integration/main.js",
+    "test:e2e": "node test/e2e/run-e2e.js",
+    "samples": "node scripts/run-electron.js test/integration/main.js --samples",
+    "icons": "node scripts/make-icons.js",
+    "prepare:ffmpeg": "node scripts/prepare-ffmpeg.js",
+    "pack": "electron-builder --dir",
+    "dist:linux": "electron-builder --linux AppImage deb",
+    "dist:appimage": "electron-builder --linux AppImage",
+    "dist:deb": "electron-builder --linux deb",
+    "dist:win": "electron-builder --win nsis portable zip"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "26.18.0"
+  }
+}
