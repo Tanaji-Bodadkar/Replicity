@@ -3,7 +3,7 @@
 // End-to-end test of the Travel times screen in the real app window. The sample project holds a week of simulated
 // readings (test/support/sample-project.js). Every figure on the screen is worked out here a second time, directly from
 // the values the readings were made with, and compared with the text in the window.
-//   node test/e2e/run-e2e-traveltimes.js [figures] [select] [import] [export] [chat] [damaged]
+//   node test/e2e/run-e2e-traveltimes.js [figures] [select] [import] [export] [chat] [gemini] [damaged]
 // The parts do not depend on each other: each has its own project and settings, and two run side by side.
 const fs = require('fs');
 const os = require('os');
@@ -193,6 +193,30 @@ async function main() {
       js("A.S.settings.hasKey.anthropic = false; A.bus.emit('settings')"), { wait: 100 }, ...say('why is the delay on S1 so large'), has('without a key the same question is answered from the readings', `The trip took ${s1.travel} on average`), check("document.querySelector('#chat .mode-chip').innerText.toLowerCase() === 'offline'", 'the mode is shown'),
       { quit: true },
     ], Object.assign({}, env, { ARGUS_ANTHROPIC_API_KEY: 'test-key', ANTHROPIC_BASE_URL: `http://127.0.0.1:${srv.address().port}` }));
+    srv.closeAllConnections(); srv.close();
+    return r;
+  };
+
+  // ================================================================= Ask Argus: a Gemini key from Settings, and the choice of the model
+  PARTS.gemini = async () => {
+    fs.rmSync(path.join(WORK, 'gemini', 'userData'), { recursive: true, force: true });   // no key of an earlier run
+    seed('gemini', { days: 2 }); const asked = [], text = JSON.stringify({ answer: 'An answer of the test server.', show_date: '', show_time: '', focus_road: '', show_subpath: '' });
+    const srv = require('http').createServer((req, res) => {
+      req.resume(); req.on('end', () => {
+        const g = /generateContent/.test(req.url); asked.push(g ? `${req.url.split('/').pop().split(':')[0]} ${req.headers['x-goog-api-key']}` : 'claude'); res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(JSON.stringify(g ? { candidates: [{ content: { parts: [{ text }] }, finishReason: 'STOP' }], modelVersion: req.url.split('/').pop().split(':')[0] } : { id: 'msg_1', type: 'message', role: 'assistant', model: 'claude-opus-5-5', stop_reason: 'end_turn', stop_sequence: null, content: [{ type: 'text', text }], usage: { input_tokens: 1, output_tokens: 1 } }));
+      });
+    });
+    await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
+    after.push(() => [{ name: `gemini: each question went to the chosen model, with the key from Settings (${asked.join(', ')})`, ok: asked.join() === 'gemini-helium typed-key-0123456789,gemini-4-hydrogen typed-key-0123456789,claude' }]);
+    const chip = n => check(`(t => t === ${JSON.stringify(n)} || t)(document.querySelector('#chat .mode-chip').innerText.trim())`, `the button names the model: ${n}`), menu = [click('#chat .mode-chip'), { wait: 250 }], why = q => [...say(q), check(`(t => t.includes('An answer of the test server.') || t)(${answer})`, 'the answer is shown')];
+    const url = `http://127.0.0.1:${srv.address().port}`, r = await launch('gemini', [...START, click('.pcard'), { waitFor: 'A.S.project && !A.homeVisible()', timeout: 10000 }, js('if (!A.S.chatOpen) document.querySelector("#chatToggle").click()'), { wait: 400 }, chip('Claude Opus 5.5'),
+      ...menu, check("[...document.querySelectorAll('.menu .mi')].length === 4 && /Gemini: add a key/.test(document.querySelector('.menu').innerText)", 'without a Gemini key the menu leads to Settings'), { shot: '01-menu' }, by('.menu .mi', '/add a key/'), { waitFor: "document.querySelector('.settingsm')", timeout: 5000 }, { wait: 300 },
+      put('.settingsm input[placeholder*="Gemini"]', 'typed-key-0123456789'), put('#setAiModel', 'gemini-helium'), { shot: '02-settings' }, by('.settingsm button', '/^Save$/'), { waitFor: "!document.querySelector('.settingsm')", timeout: 8000 }, { wait: 300 }, chip('Gemini Helium'), ...why('why is the delay on S1 so large'),
+      ...menu, { shot: '03-models' }, check("[...document.querySelectorAll('.menu .mi')].length === 9", 'with both keys all models are offered'), by('.menu .mi', '/Gemini Hydrogen/'), { wait: 400 }, chip('Gemini Hydrogen'), ...why('why is the delay on S1 so large'), { shot: '04-answer' },
+      ...menu, by('.menu .mi', '/Claude Opus/'), { wait: 400 }, chip('Claude Opus 5.5'), ...why('why is the delay on S1 so large'), check("argus.info().then(i => i.settings.aiModel === 'claude-opus-5-5' && !JSON.stringify(i.settings).includes('typed-key'))", 'the choice is saved, and the window never gets the key'),
+      { quit: true },
+    ], Object.assign({}, env, { ARGUS_ANTHROPIC_API_KEY: 'test-key', ANTHROPIC_BASE_URL: url, ARGUS_GEMINI_URL: url }));
     srv.closeAllConnections(); srv.close();
     return r;
   };

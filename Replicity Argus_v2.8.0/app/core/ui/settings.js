@@ -26,7 +26,7 @@
     build({ st, keys, close }) {
       const ks = st.keyStorage || {};
       const keyNote = ks.weak
-        ? el('div.notice', icon('warn', 's16'), el('div', 'No system keyring was found, so keys are only obfuscated on disk. Install or unlock GNOME Keyring / KDE Wallet and restart Argus, or set ARGUS_ANTHROPIC_API_KEY / ARGUS_TOMTOM_API_KEY in the environment instead.'))
+        ? el('div.notice', icon('warn', 's16'), el('div', 'No system keyring was found, so keys are only obfuscated on disk. Install or unlock GNOME Keyring / KDE Wallet and restart Argus, or set ARGUS_GEMINI_API_KEY / ARGUS_ANTHROPIC_API_KEY / ARGUS_TOMTOM_API_KEY in the environment instead.'))
         : el('div.note', `Keys are encrypted with ${ks.label || 'the operating system'} and never leave this computer except in calls to their own service.`);
       const remove = k => el('button.btn.sm.danger', { onclick: async () => { S.settings = await argus.setSettings({ keys: { [k.name]: '' } }); S.info.settings = S.settings; toast(`${k.short} key removed`); close(); A.bus.emit('settings'); } }, `Remove ${k.short} key`);
       const saved = keys.filter(k => st.hasKey[k.name] && !(st.keyFromEnv && st.keyFromEnv[k.name]));

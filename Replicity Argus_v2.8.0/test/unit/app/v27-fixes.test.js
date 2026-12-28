@@ -12,9 +12,9 @@ test('the log never holds an API key or access token', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'argus-log-')), logger = require('../../../app/core/lib/logger');
   try {
     logger.init(dir);
-    logger.warn('GET https://api.mapbox.com/x?access_token=pk.eyJ1Ijoiabc.DEFghi_123&a=1 failed', new Error('sk.abcdefghijk.lmnop and ?key=TOMTOMKEY123 and sk-ant-api03-secretsecret'));
+    logger.warn('GET https://api.mapbox.com/x?access_token=pk.eyJ1Ijoiabc.DEFghi_123&a=1 failed', new Error('sk.abcdefghijk.lmnop and ?key=TOMTOMKEY123 and sk-ant-api03-secretsecret'), 'x-goog-api-key: ' + 'AIza' + 'SyGoogleKey12345' + ' or ' + 'AQ.' + 'Ab8GoogleAuth12345');
     const t = fs.readFileSync(logger.file(), 'utf8');
-    for (const s of ['eyJ1Ijoiabc', 'DEFghi_123', 'abcdefghijk', 'TOMTOMKEY123', 'secretsecret']) assert.ok(!t.includes(s), s);
+    for (const s of ['eyJ1Ijoiabc', 'DEFghi_123', 'abcdefghijk', 'TOMTOMKEY123', 'secretsecret', 'GoogleKey12345', 'GoogleAuth12345']) assert.ok(!t.includes(s), s);
     assert.match(t, /access_token=…&a=1/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
@@ -206,7 +206,7 @@ test('the ZIP for users leaves out the folder of the collector script, the scree
     assert.deepEqual(collect(root), ['README.md', 'app/main.js', 'docs/lucknow/note.md']);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
   const token = ['pk', 'eyJ1IjoiZXhhbXBsZSIsImEiOiJjbTAwMDAwMDAwMDAwIn0', 'AbCdEfGhIjKlMnOpQrStUv'].join('.');
-  assert.ok(REAL_KEY.test(`MAPBOX_ACCESS_TOKEN=${token}`)); assert.ok(!REAL_KEY.test('pk.test.valid and pk.…')); assert.ok(REAL_KEY.test('sk-ant-' + 'api03-' + 'a'.repeat(80)));
+  assert.ok(REAL_KEY.test(`MAPBOX_ACCESS_TOKEN=${token}`)); assert.ok(!REAL_KEY.test('pk.test.valid and pk.…')); assert.ok(REAL_KEY.test('sk-ant-' + 'api03-' + 'a'.repeat(80))); assert.ok(REAL_KEY.test('AI' + 'za' + 'b'.repeat(35)));
 });
 test('a project that is deleted during its map download stays deleted', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'argus-gone-')), nap = () => new Promise(r => setTimeout(r, 40));

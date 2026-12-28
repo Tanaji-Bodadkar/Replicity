@@ -153,7 +153,7 @@ tiles for display.
 | File | Content |
 |---|---|
 | `frames/<date>/<time>/traffic.png` | The tiles of the project's zoom in one picture, as delivered. **This is what is analysed.** It never changes. |
-| `frames/<date>/<time>/view.bin` | Tiles for display: what the traffic layer adds to the base map, for every zoom level from that of the project up to the whole study area, in double resolution |
+| `frames/<date>/<time>/view.bin` | Tiles for display: what the traffic layer adds to the base map, for every zoom level from up to two closer than that of the project up to the whole study area, in double resolution |
 | `base/view/<generation>.bin` | The base map of the same tiles, shared by many snapshots |
 | `frames/<date>/<time>/preview.jpg`, `marked.jpg`, `mask.png` | Small pictures for lists and reports, and the colours that were found |
 

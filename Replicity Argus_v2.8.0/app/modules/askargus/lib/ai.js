@@ -1,11 +1,13 @@
 'use strict';
-// "Ask Argus" Claude mode. One Messages API call per question, grounded in a compact digest of the
+// "Ask Argus" with a language model: Claude, or Gemini (gemini.js). One call per question, grounded in a compact digest of the
 // project: snapshot KPIs, corridor ranking (all day and by time window), junction hotspots, the
 // OSM / land-cover context at the worst stretch of the top corridors, and the travel times of the
 // subpaths. Structured output returns the answer plus an optional snapshot to display, road to
 // highlight and subpath to open. No tools, no agent loop.
 
 const Anthropic = require('@anthropic-ai/sdk');
+const gemini = require('./gemini');
+const M = require('./models');
 const P = require('../../../core/lib/projects');
 const frameset = require('../../../core/lib/frameset');
 const soft = require('../../../core/lib/soft');
@@ -227,21 +229,40 @@ function currentSnapshot(project, view) {
 
 // travel: see travelLines.
 async function ask(key, model, payload, travel) {
-  if (!key) throw new Error('Add an Anthropic API key in Settings to use Claude mode.');
-  model = model || 'claude-opus-5-5';
+  model = model || M.DEFAULT;
+  const isGemini = (M.provider(model) || {}).id === 'gemini';
+  if (!key) throw new Error(`Add ${isGemini ? 'a Gemini' : 'an Anthropic'} API key in Settings to ask ${M.name(model)}.`);
   const { projectId, question, history, view } = payload || {};
   if (!question || !String(question).trim()) throw new Error('Empty question');
   const dg = buildDigest(projectId, travel);
-  const client = new Anthropic({ apiKey: key, timeout: 180000, maxRetries: 2 });
   const messages = [];
   for (const h of (history || []).slice(-6)) if (h && h.text && (h.role === 'user' || h.role === 'assistant')) messages.push({ role: h.role, content: String(h.text).slice(0, 4000) });
   messages.push({ role: 'user', content: `${currentView(dg.project, view, dg.invalid)}\n\nQuestion: ${String(question).slice(0, 2000)}` });
+  const res = isGemini ? await gemini.generate({ key, model, system: [SYSTEM, 'DIGEST\n' + dg.text], messages, schema: SCHEMA }) : await askClaude(key, model, dg.text, messages);
+  // Only a finished answer is certain to be the JSON that was asked for.
+  let out = null;
+  if (res.done) try { out = JSON.parse(res.text); } catch { out = null; }
+  if (!out || !String(out.answer || '').trim()) throw new Error(`${isGemini ? 'Gemini' : 'Claude'} returned no usable answer (${res.why}). Ask the question again.`);
+  const hit = out.show_date && out.show_time && dg.frames.find(f => f.date === out.show_date && f.hhmm === String(out.show_time).replace(':', '').padStart(4, '0'));
+  return {
+    answer: String(out.answer).trim(),
+    show: hit ? { date: hit.date, hhmm: hit.hhmm } : null,
+    focusRoad: out.focus_road || '',
+    showSubpath: findSubpath(travel, out.show_subpath),
+    model: res.model,
+    usage: res.usage,
+  };
+}
+
+// → { text, done, why, model, usage }, as gemini.generate
+async function askClaude(key, model, digest, messages) {
+  const client = new Anthropic({ apiKey: key, timeout: 180000, maxRetries: 2 });
   const req = {
     model,
     max_tokens: 16000,
     system: [
       { type: 'text', text: SYSTEM },
-      { type: 'text', text: 'DIGEST\n' + dg.text, cache_control: { type: 'ephemeral' } },
+      { type: 'text', text: 'DIGEST\n' + digest, cache_control: { type: 'ephemeral' } },
     ],
     messages,
     output_config: { effort: 'medium', format: { type: 'json_schema', schema: SCHEMA } },
@@ -264,19 +285,11 @@ async function ask(key, model, payload, travel) {
   if (res.stop_reason === 'refusal') throw new Error('Claude declined to answer this question. Try rephrasing it.');
   if (res.stop_reason === 'max_tokens') throw new Error('The answer was cut off because it became too long. Try a narrower question.');
   if (res.stop_reason === 'model_context_window_exceeded') throw new Error('This project holds more data than one question can carry. Ask about it with the questions that Argus answers on this PC (type "help").');
-  // Only a finished answer is certain to be the JSON that was asked for.
-  const text = (res.content || []).filter(b => b.type === 'text').map(b => b.text).pop() || '';
-  let out = null;
-  if (res.stop_reason === 'end_turn') try { out = JSON.parse(text); } catch { out = null; }
-  if (!out || !String(out.answer || '').trim()) throw new Error(`Claude returned no usable answer (${res.stop_reason || 'no reason given'}). Ask the question again.`);
-  const hit = out.show_date && out.show_time && dg.frames.find(f => f.date === out.show_date && f.hhmm === String(out.show_time).replace(':', '').padStart(4, '0'));
+  const u = res.usage;
   return {
-    answer: String(out.answer).trim(),
-    show: hit ? { date: hit.date, hhmm: hit.hhmm } : null,
-    focusRoad: out.focus_road || '',
-    showSubpath: findSubpath(travel, out.show_subpath),
-    model: res.model,
-    usage: res.usage ? { input: res.usage.input_tokens, output: res.usage.output_tokens, cacheRead: res.usage.cache_read_input_tokens || 0 } : null,
+    text: (res.content || []).filter(b => b.type === 'text').map(b => b.text).pop() || '',
+    done: res.stop_reason === 'end_turn', why: res.stop_reason || 'no reason given', model: res.model,
+    usage: u ? { input: u.input_tokens, output: u.output_tokens, cacheRead: u.cache_read_input_tokens || 0 } : null,
   };
 }
 

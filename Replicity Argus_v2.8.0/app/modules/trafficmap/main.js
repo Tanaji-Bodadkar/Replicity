@@ -22,7 +22,7 @@ function register(ctx) {
   const keys = () => capture.setKeys({ tomtom: ctx.getKey('tomtom') });
   keys();
   ctx.onKey(keys);
-  const DETAIL = ['map', 'map1', 'map2', 'off'];
+  const DETAIL = ['map', 'map0', 'map1', 'map2', 'off'];
   ctx.setting('mapDetail', { fallback: () => 'map', clean: v => (DETAIL.includes(v) ? v : 'map') });
   capture.setDetail(() => ctx.settings().mapDetail);
   ctx.on('memory', m => { capture.setMemoryProfile(m); render.setMemoryProfile(m); });

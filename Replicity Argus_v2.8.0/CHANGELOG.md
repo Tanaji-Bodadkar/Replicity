@@ -2,7 +2,20 @@
 
 ## After 2.8.0 — 2026-12-28
 
+### Added
+* **Ask Argus works with Gemini, too.** Settings takes a Gemini API key beside the one of Anthropic, and the button beside the title of
+  Ask Argus chooses the model: six Gemini and three Claude models. Both get the same summary of the project and the same rules for answers.
+  With only one key, its models are used without any further setting.
+* **A click on the Network map opens that place on Google Maps** in the browser, with a pin and the traffic of this moment. Dragging and
+  double-clicking work as before. The window of a spot opens from the list, or with Shift and a click on its ring.
+
 ### Changed
+* **Sharper snapshots that can be zoomed in further.** New snapshots of Google Maps also keep the map one or two levels closer than the capture
+  zoom: with zoom 15 up to zoom 17, four times as fine in each direction, with buildings, more names and short stretches of traffic. Argus
+  chooses two levels up to 2,600 tiles per snapshot, otherwise one or none. A snapshot takes longer and needs more space; when rounds follow each
+  other closely, the closest level is left incomplete rather than a round missed. The analysed picture and all figures stay the same,
+  so small streets that Google Maps colours only close up are seen but not marked or counted.
+  Settings → Look of the snapshots has the former amount as "Up to the capture zoom". Snapshots already stored keep their look.
 * **New look of the rings around congested spots.** They are round, have a white edge, and show the level of the spot by colour and line width:
   amber moderate, red heavy, dark red severe (before: the same red rectangle for all). Worse spots lie on top, the numbers sit on the ring as
   badges, and the spot under the mouse glows. The same in Network, the spot window, Ask Argus and the MP4 film. Only the drawing changed, no figure.

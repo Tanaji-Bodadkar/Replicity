@@ -21,7 +21,7 @@ const SKIP_DIRS = new Set(['node_modules', '.runtime', '.git', '.baseline', '.cl
 // the pictures the scheduling window was modelled on.
 const SKIP_PATHS = new Set(['dist', 'lucknow', 'Mapbox_Script', 'tomtom Screenshots']);
 const SKIP_FILES = /^(\.DS_Store|Thumbs\.db|desktop\.ini|argus\.env|\.env)$|\.(log|tmp|swp)$|^~\$|^\.~lock|^\.write-test-/i;
-const REAL_KEY = /sk-ant-[a-z]+\d\d-[A-Za-z0-9_-]{60,}|\b[pst]k\.eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{15,}/; // Anthropic, Mapbox
+const REAL_KEY = /sk-ant-[a-z]+\d\d-[A-Za-z0-9_-]{60,}|\bAIza[A-Za-z0-9_-]{35}|\bAQ\.[A-Za-z0-9_-]{30,}|\b[pst]k\.eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{15,}/; // Anthropic, Google, Mapbox
 
 function stop(msg, list = []) {
   console.error(`No ZIP was made: ${msg}`);

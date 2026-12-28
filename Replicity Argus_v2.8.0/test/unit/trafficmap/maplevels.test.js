@@ -34,6 +34,13 @@ test('closer levels cover the study area alone; a level that is too large is lef
   assert.ok(g.nx * g.ny > L.MOST); assert.equal(q[0].z, 14); assert.ok(q.every(l => l.nx * l.ny <= L.MOST));
   assert.equal(L.count([{ nx: 3, ny: 2 }, { nx: 1, ny: 4 }]), 10);
 });
+test('as close as is reasonable: two levels closer, for a large study area one or none', () => {
+  const near = (box, z) => { const g = geo.gridFor(box, z), l = L.best(g, box); assert.deepEqual(l, L.plan(g, box, l[0].z - z, L.SHARP)); return [l[0].z - z, L.count(l)]; };
+  const small = near({ s: 26.855, n: 26.909, w: 80.868, e: 80.969 }, 15), mid = near({ s: 22.877, n: 23.009, w: 75.985, e: 76.116 }, 15), large = near({ s: 22.877, n: 23.009, w: 75.985, e: 76.116 }, 16);
+  assert.deepEqual([small[0], mid[0], large[0]], [2, 1, 0]);
+  for (const [, n] of [small, mid, large]) assert.ok(n <= L.SHARP, String(n));
+  const big = { s: 18.5, n: 19.5, w: 72.5, e: 73.5 }, g = geo.gridFor(big, 16); assert.ok(g.nx * g.ny > L.SHARP); assert.deepEqual(L.best(g, big), L.plan(g, big), 'an area beyond that keeps only the levels that are not too large');
+});
 test('at the edge of the world map no tile is asked for that does not exist', () => {
   for (const box of [{ s: 84, n: 84.9, w: -179.99, e: -179.5 }, { s: -84.9, n: -84, w: 179.5, e: 179.99 }]) for (const l of L.plan(geo.gridFor(box, 10), box)) assert.ok(l.x0 >= 0 && l.y0 >= 0 && l.x0 + l.nx <= 2 ** l.z && l.y0 + l.ny <= 2 ** l.z);
 });

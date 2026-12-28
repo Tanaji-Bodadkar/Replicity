@@ -25,7 +25,7 @@ app.whenReady().then(async () => {
   let levels = null, gap = null;
   for (const [h, mi] of [[8, 30], [9, 30], [12, 30], [17, 30], [18, 30], [19, 30]]) {
     const when = new Date(2026, 11, 14, h, mi), hhmm = `${String(h).padStart(2, '0')}${mi}`;
-    capture.setDetail(() => (h === 12 ? 'off' : 'map'));
+    capture.setDetail(() => (h === 12 ? 'off' : 'map0'));
     if (h === 17) { const l = levels[0]; gap = { z: l.z, x: l.x0 + (l.nx >> 1), y: l.y0 + (l.ny >> 1) }; }
     mock.state.failTile = h === 17 ? (kind, z, x, y, k) => kind === 'traffic' && k === 2 && z === gap.z && x === gap.x && y === gap.y : null;
     const f = (await capture.captureFrame(P.load(p.id), { slot: when, takenAt: when })).frame;

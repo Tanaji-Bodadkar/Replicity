@@ -22,8 +22,8 @@ function rotate() {
     fs.renameSync(file, `${file}.1`);
   } catch { /* first write or rotation race: ignore */ }
 }
-// API keys and access tokens never reach the log: Anthropic, ?key=…, ?access_token=… and Mapbox tokens (pk., sk., tk.).
-function redact(s) { return String(s).replace(/sk-ant-[A-Za-z0-9_-]{6,}/g, 'sk-ant-…').replace(/([?&](?:key|access_token)=)[^&\s]+/gi, '$1…').replace(/\b([pst]k)\.[A-Za-z0-9_-]{8,}(\.[A-Za-z0-9_-]+)?/g, '$1.…'); }
+// API keys and access tokens never reach the log: Anthropic, Google (AIza…, AQ.…), ?key=…, ?access_token=… and Mapbox tokens (pk., sk., tk.).
+function redact(s) { return String(s).replace(/sk-ant-[A-Za-z0-9_-]{6,}/g, 'sk-ant-…').replace(/\bAIza[A-Za-z0-9_-]{10,}/g, 'AIza…').replace(/\bAQ\.[A-Za-z0-9_-]{10,}/g, 'AQ.…').replace(/([?&](?:key|access_token)=)[^&\s]+/gi, '$1…').replace(/\b([pst]k)\.[A-Za-z0-9_-]{8,}(\.[A-Za-z0-9_-]+)?/g, '$1.…'); }
 function write(level, msg, err) {
   const detail = err ? ` | ${err && err.stack ? err.stack : err}` : '';
   const line = `${new Date().toISOString()} [${level}] ${redact(msg)}${redact(detail)}\n`;

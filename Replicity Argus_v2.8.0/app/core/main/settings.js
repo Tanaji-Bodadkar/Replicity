@@ -47,10 +47,10 @@ function change(patch) {
 // ---------- API keys ----------
 // v0.2 stores { v: 2, enc: 'os' | 'basic', data } where 'os' is DPAPI (Windows), Keychain (macOS) or the Secret Service /
 // KWallet (Linux) through safeStorage, and 'basic' is only obfuscation (Linux without a keyring; the Settings screen warns
-// about it). v0.1 strings are still read and migrated on save. ARGUS_ANTHROPIC_API_KEY / ARGUS_TOMTOM_API_KEY /
+// about it). v0.1 strings are still read and migrated on save. ARGUS_ANTHROPIC_API_KEY / ARGUS_GEMINI_API_KEY / ARGUS_TOMTOM_API_KEY /
 // ARGUS_MAPBOX_ACCESS_TOKEN (or MAPBOX_ACCESS_TOKEN, the name used by the Mapbox collector script) override stored keys and
 // are never written to disk.
-const ENV_KEYS = { anthropic: ['ARGUS_ANTHROPIC_API_KEY'], tomtom: ['ARGUS_TOMTOM_API_KEY'], mapbox: ['ARGUS_MAPBOX_ACCESS_TOKEN', 'MAPBOX_ACCESS_TOKEN'] };
+const ENV_KEYS = { anthropic: ['ARGUS_ANTHROPIC_API_KEY'], gemini: ['ARGUS_GEMINI_API_KEY'], tomtom: ['ARGUS_TOMTOM_API_KEY'], mapbox: ['ARGUS_MAPBOX_ACCESS_TOKEN', 'MAPBOX_ACCESS_TOKEN'] };
 const envKey = name => { const k = (ENV_KEYS[name] || []).find(e => (process.env[e] || '').trim()); return k ? process.env[k].trim() : ''; };
 const decode = v => secrets.decode(safeStorage, v);
 function getKey(name) { return envKey(name) || decode(settings.keys && settings.keys[name]); }

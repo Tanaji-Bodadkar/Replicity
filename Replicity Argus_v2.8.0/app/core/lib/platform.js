@@ -125,7 +125,7 @@ function keyStorageInfo() {
   else if (backend === 'gnome_libsecret') label = 'the system keyring (GNOME Keyring / Secret Service)';
   else if (/^kwallet/.test(backend || '')) label = 'KDE Wallet';
   else label = 'no system keyring: keys are only obfuscated';
-  return { available, backend, weak, label, envOverride: ['ARGUS_ANTHROPIC_API_KEY', 'ARGUS_TOMTOM_API_KEY'] };
+  return { available, backend, weak, label, envOverride: ['ARGUS_ANTHROPIC_API_KEY', 'ARGUS_GEMINI_API_KEY', 'ARGUS_TOMTOM_API_KEY'] };
 }
 
 // ---------- memory ----------

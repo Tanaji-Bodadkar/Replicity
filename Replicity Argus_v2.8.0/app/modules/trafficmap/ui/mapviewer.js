@@ -13,6 +13,7 @@
   A.MapViewer = class {
     /* o: { overlay(ctx, viewer)  draws on the map after every change
             hit(p)                the thing at a position (a spot), onHover(thing, event), onPick(thing)
+            onClick(p)            a single click at the position p of the map; then onPick needs the Shift key
             onView(v)             the user zoomed or moved: for a second viewer beside this one } */
     constructor(host, o = {}) {
       this.host = host; this.o = o;
@@ -177,8 +178,10 @@
         w.sum = 0; w.at = t;
         this.zoomAt(d < 0 ? 2 : 0.5, ...pos(e));
       }, { passive: false });
-      let drag = null, due = 0;
-      c.addEventListener('mousedown', e => { if (e.button !== 0) return; this.move = null; drag = { x: e.clientX, y: e.clientY, tx: this.tx, ty: this.ty, moved: false }; });
+      let drag = null, due = 0, single = null;
+      const inside = p => this.tiled || (p.x >= 0 && p.y >= 0 && p.x <= this.full.w && p.y <= this.full.h);
+      signal.addEventListener('abort', () => clearTimeout(single));
+      c.addEventListener('mousedown', e => { if (e.button !== 0) return; clearTimeout(single); this.move = null; drag = { x: e.clientX, y: e.clientY, tx: this.tx, ty: this.ty, moved: false, menu: !!document.querySelector('.menu') }; });
       addEventListener('mousemove', e => {
         if (drag) {
           const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
@@ -189,15 +192,18 @@
         if (e.target !== c) return;
         const x = hit(e);
         if (x !== this.hover) { this.hover = x; this.draw(); }
-        c.style.cursor = x ? 'pointer' : 'grab';
+        c.style.cursor = x || (this.o.onClick && this.fr && inside(this.toFull(...pos(e)))) ? 'pointer' : 'grab';
         if (this.o.onHover) this.o.onHover(x, e); else tip(0, 0, null);
       }, { signal });
       addEventListener('mouseup', e => {
         if (!drag) return;
         const d = drag; drag = null;
         if (d.moved) { this.load(); return; }
-        const x = e.target === c && hit(e);
-        if (x && this.o.onPick) this.o.onPick(x);
+        if (e.target !== c || !this.fr) return;
+        const x = hit(e), p = this.toFull(...pos(e));
+        if (x && this.o.onPick && (e.shiftKey || !this.o.onClick)) { this.o.onPick(x); return; }
+        // Not for a click that closes a menu, and only when no second click follows: a double-click zooms.
+        if (this.o.onClick && !d.menu && e.detail < 2 && inside(p)) single = setTimeout(() => this.o.onClick(p), 350);
       }, { signal });
       c.addEventListener('mouseleave', () => { this.hover = null; tip(0, 0, null); this.draw(); });
       c.addEventListener('dblclick', e => this.zoomAt(2, ...pos(e)));

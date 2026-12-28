@@ -1,16 +1,17 @@
 'use strict';
 /* Ask Argus: an offline question engine over the project's snapshots, corridors, context and travel times,
-   with an optional Claude mode for free-form questions. */
+   with an optional language model (Claude or Gemini) for free-form questions. */
 (function () {
   const { el, $, clear, icon, fmt, hm, toast } = A;
   const S = A.S;
   let msgs, input, chipsBox, modeChip, subEl;
-  const history = []; // {role, text} for Claude mode
+  const M = window.ArgusModels;
+  const history = []; // {role, text} for the language model
   const profCache = new Map();
 
   A.initChat = function () {
     const c = $('#chat');
-    modeChip = el('span.mode-chip', 'Offline');
+    modeChip = el('button.mode-chip', { type: 'button', onclick: () => modelMenu() }, 'Offline');
     subEl = el('div.s', 'Ask about any time, road, place or travel time in this project');
     msgs = el('div.msgs');
     chipsBox = el('div.chips');
@@ -29,12 +30,31 @@
   };
   A.ask = q => { if (!S.chatOpen) $('#chatToggle').click(); send(q); };
 
-  function aiOn() { return !!(S.settings && S.settings.hasKey && S.settings.hasKey.anthropic); }
+  // The model that is asked: the chosen one, or another when only that one has a key; null without any key.
+  const aiModel = () => (S.settings ? M.pick(S.settings.aiModel, S.settings.hasKey) : null);
+  function aiOn() { return !!aiModel(); }
+  const ADD_KEY = 'Add a Gemini or an Anthropic API key in Settings';
+  function modelMenu() {
+    const now = aiModel(), has = (S.settings && S.settings.hasKey) || {}, items = [];
+    for (const p of M.PROVIDERS) {
+      if (items.length) items.push('-');
+      if (!has[p.id]) { items.push({ label: `${p.name}: add a key…`, sub: `Needs an API key from ${p.company}`, icon: 'gear', onClick: () => A.openSettings() }); continue; }
+      for (const m of M.of(p.id)) items.push({ label: m.name, sub: m.about, checked: m.id === now, onClick: () => useModel(m.id) });
+    }
+    A.menu(modeChip, items);
+  }
+  async function useModel(id) {
+    try {
+      S.settings = await argus.setSettings({ aiModel: id });
+      if (S.info) S.info.settings = S.settings;
+      A.bus.emit('settings');
+    } catch (e) { toast(e.message, 'err'); }
+  }
   function syncMode() {
     const on = aiOn();
-    modeChip.textContent = on ? 'Claude' : 'Offline';
+    clear(modeChip).append(on ? M.name(aiModel()) : 'Offline', icon('down', 's14'));
     modeChip.className = 'mode-chip' + (on ? ' ai' : '');
-    modeChip.title = on ? `Structured questions are answered on this PC; other questions go to ${S.settings.aiModel}.` : 'Answers come from the data of this project, on this PC. Add an Anthropic key in Settings for free-form questions.';
+    modeChip.title = on ? `Structured questions are answered on this PC; other questions go to ${M.name(aiModel())}. Click to choose the model.` : `Answers come from the data of this project, on this PC. ${ADD_KEY} for free-form questions.`;
   }
   let welcomeEl = null, readings = 0; // stored travel-time readings of the open project
   const greeting = () => welcomeEl && msgs.childElementCount === 1 && msgs.firstElementChild === welcomeEl;
@@ -298,7 +318,7 @@
   // Worked out by the analysis of the Travel times screen, in its words and number formats.
   const TT_SURE = /\b(travell?(?:ing)? ?times?|journey ?times?|trip ?times?|sub-? ?paths?|mapbox (?:times?|readings?|results?|data))\b/; // can mean nothing else
   const TT_ANY = new RegExp(`${TT_SURE.source}|\\b(delays?|delayed|speeds?|how long (?:does|do|did|will|is it|to)|how many minutes)\\b`);
-  const TT_FREE = /\b(why|how come|explain|reasons?|caus\w+|should|recommend\w*|suggest\w*|improv\w*|summar\w+|write|report|because|means?|meaning|predict\w*|forecast\w*)\b/; // for Claude, when there is a key
+  const TT_FREE = /\b(why|how come|explain|reasons?|caus\w+|should|recommend\w*|suggest\w*|improv\w*|summar\w+|write|report|because|means?|meaning|predict\w*|forecast\w*)\b/; // for the language model, when there is a key
   const esc = s => String(s).toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // The subpaths named in a question, by ID, by name or by their two ends in this order, and the question without these names:
   // the digits of an ID are no time of day.
@@ -314,7 +334,7 @@
     const routes = [...new Set(items.map(i => i.route).filter(r => r && norm(r).trim().length > 2 && nt.includes(norm(r))))];
     return routes.length ? { list: items.filter(i => routes.includes(i.route)), routes, rest: cut(t, routes) } : { list: [], rest: t };
   }
-  // true: answered; false: not a question about travel times after all; null: a question for Claude.
+  // true: answered; false: not a question about travel times after all; null: a question for the language model.
   async function travelCard(holder, t0) {
     const X = window.ArgusTravel, F = X.F, pid = S.project.id, tt = argus.travelTimes, st = await tt.stats(pid);
     if (!st.readings) {
@@ -416,7 +436,7 @@
   async function fallback(q, holder) {
     if (aiOn()) return aiAnswer(q, holder);
     clear(holder);
-    holder.append(el('p', 'I did not catch that. Try one of these:'), examples(), el('p.faint', { style: { fontSize: '12px', marginTop: '6px' } }, 'Add an Anthropic API key in Settings to ask free-form questions.'));
+    holder.append(el('p', 'I did not catch that. Try one of these:'), examples(), el('p.faint', { style: { fontSize: '12px', marginTop: '6px' } }, `${ADD_KEY} to ask free-form questions.`));
   }
   function examples() {
     const ex = [...(readings ? ['travel times', 'when is the delay largest'] : []), 'show 1:30 pm on ' + (S.day ? dm(S.day) : '12 dec'), 'congested roads 9 to 10 am', 'most congested time', 'why is ' + ((corridorNames && corridorNames[0] && corridorNames[0].name) || 'Jalgaon Road') + ' congested', 'spots near schools', 'worst junctions'];
@@ -435,7 +455,7 @@
         el('li', link('spots near schools', () => send('spots near schools')), ' (also hospitals, markets, temples, offices, industry…)'),
         S.days.length >= 2 ? el('li', link(`compare ${dm(S.days[0])} and ${dm(S.days[S.days.length - 1])}`, () => send(`compare ${dm(S.days[0])} and ${dm(S.days[S.days.length - 1])}`))) : null,
         el('li', link('list snapshots', () => send('list snapshots')))),
-      el('p.faint', { style: { fontSize: '12px' } }, aiOn() ? `Anything else goes to ${S.settings.aiModel}, grounded in the same data.` : 'Add an Anthropic API key in Settings to ask anything else in your own words.'));
+      el('p.faint', { style: { fontSize: '12px' } }, aiOn() ? `Anything else goes to ${M.name(aiModel())}, grounded in the same data.` : `${ADD_KEY} to ask anything else in your own words.`));
   }
   function noData(holder) { clear(holder); noSnapshots(holder); }
 
@@ -825,10 +845,13 @@
     holder.append(el('p.faint', { style: { fontSize: '11.5px', marginTop: '6px' } }, 'Counts come from OpenStreetMap places; unmapped places are missed.'));
   }
 
-  // ---------- Claude mode ----------
+  // ---------- a question for the language model ----------
   async function aiAnswer(q, holder) {
     clear(holder);
-    holder.append(el('div.faint', `Asking ${S.settings.aiModel}…`));
+    const name = M.name(aiModel()), wait = el('div.faint', `Asking ${name}…`), t0 = Date.now();
+    holder.append(wait);
+    // A busy model can take a minute or two: the seconds show that Argus is still waiting.
+    const clock = setInterval(() => { const s = Math.round((Date.now() - t0) / 1000); if (s >= 5) wait.textContent = `Asking ${name}… ${s} s${s >= 20 ? ' (the model is slow to answer at the moment)' : ''}`; }, 1000);
     const view = Object.assign(S.frame ? { date: S.frame.date, hhmm: S.frame.hhmm } : {}, S.view === 'traveltimes' && A.tt.r ? { travel: A.tt.describe() } : {});
     try {
       const r = await argus.ai.ask({ projectId: S.project.id, question: q, history: history.slice(-6), view });
@@ -842,11 +865,11 @@
         holder.append(sub);
         await snapshotCard(sub, r.show.date, r.show.hhmm, '');
       }
-      holder.append(el('div.faint', { style: { fontSize: '10.5px', marginTop: '6px' } }, `Claude · ${r.model}${r.usage ? ` · ${r.usage.input + r.usage.cacheRead} in / ${r.usage.output} out tokens` : ''}`));
+      holder.append(el('div.faint', { style: { fontSize: '10.5px', marginTop: '6px' } }, `${M.name(r.model)}${r.usage ? ` · ${r.usage.input + r.usage.cacheRead} in / ${r.usage.output} out tokens` : ''}`));
     } catch (e) {
       clear(holder);
       holder.append(el('p', e.message), examples());
-    }
+    } finally { clearInterval(clock); }
   }
 
   // Exposed for the test driver.

@@ -107,7 +107,7 @@ app.whenReady().then(async () => {
     const LIB = path.join(APP, 'modules', 'trafficmap', 'lib'), view = require(path.join(LIB, 'view')), PNG = require(path.join(LIB, 'png')), LV = require(path.join(LIB, 'maplevels'));
     const p = P.load(A.id), when = local(2026, 12, 13, 18, 30), without = P.frame(A.id, '2026-12-14', '0930'), get = async u => Buffer.from(await (await fetch(mock.url + u)).arrayBuffer());
     assert.equal(without.view, undefined, 'captured above without display tiles');
-    capture.setDetail(() => 'map');
+    capture.setDetail(() => 'map0');
     mock.state.viewRequests = 0;
     const f = await shot(A, when), fdir = P.framePath(A.id, f.date, f.hhmm), n = LV.count(LV.plan(f.grid, p.bbox)), same = await capture.captureFrame(p, { slot: local(2026, 12, 14, 9, 30), takenAt: local(2026, 12, 14, 9, 30) });
     assert.deepEqual(f.view.levels, LV.plan(f.grid, p.bbox)); assert.equal(f.view.missing, 0); assert.deepEqual(f.view.area, p.bbox); assert.equal(f.view.bytes, fs.statSync(path.join(fdir, 'view.bin')).size);

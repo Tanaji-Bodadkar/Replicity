@@ -595,7 +595,7 @@ How many more map pieces are loaded so that a snapshot looks like the map of its
 | Function | `ArgusMapLevels.plan` |
 | Purpose | Explains the size and the duration of a snapshot. The tiles are only shown: no figure is taken from them. |
 | Input dataset | Study-area boundary (project.json studyArea) |
-| Actual calculation | Tiles of 512 × 512 px at every zoom level from the capture zoom out to the one that shows the whole study area in a small window, with the surroundings a window shows. A map service draws every level anew, with its own names and road widths; a reduced picture of one level never looks the same. |
+| Actual calculation | Tiles of 512 × 512 px at every zoom level from up to two levels closer than the capture zoom (Settings → Look of the snapshots) out to the one that shows the whole study area in a small window, with the surroundings a window shows. A map service draws every level anew, with its own names and road widths; a reduced picture of one level never looks the same. |
 | Formula | `tiles for display = Σ over the zoom levels (nx · ny)` |
 | Measurement unit | tiles |
 | Numerator | – |

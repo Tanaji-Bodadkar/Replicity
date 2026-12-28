@@ -88,7 +88,7 @@
       ul([
         'A snapshot is a set of 256 × 256-pixel tiles covering your area, stitched into one image.',
         'The original image of every snapshot is kept unchanged, so a result can always be traced back to what was captured.',
-        'A map service draws every zoom level anew, with its own names, road widths and traffic lines. So that a snapshot looks like the map of its service at every size, Argus stores the tiles of these levels with it, in double resolution. No figure is taken from them, and a snapshot without some of them is still complete. Settings → Look of the snapshots says how much is stored.',
+        'A map service draws every zoom level anew, with its own names, road widths and traffic lines. So that a snapshot looks like the map of its service at every size, Argus stores the tiles of these levels with it, in double resolution. It also stores up to two levels closer than the capture zoom, so that buildings, names and short stretches of traffic stay sharp when you zoom in; for a large study area it is one level or none. Close up, Google Maps also colours small streets that have no traffic colour at the capture zoom: they are seen in the traffic view, but not marked and not counted. No figure is taken from them, and a snapshot without some of them is still complete. Settings → Look of the snapshots says how much is stored.',
         'If more than a quarter of the tiles fail to download, the round fails rather than being analysed half-complete.',
       ]),
       note('Whether you may capture a particular provider\'s tiles depends on your agreement with that provider. Argus does not grant any right to the map data. See "Data sources and licences".'),
@@ -152,7 +152,7 @@
       p('Ask Argus, on the right, answers questions about any time, road, junction or kind of place.'),
     ]);
     sec('network', 'Network and spots', [
-      p('The Network screen shows one snapshot of the study area. Scroll to zoom and drag to pan. Every step of the zoom is a zoom level of the map service, so at each size the map looks as on the service\'s own page. Beyond the closest level it is only magnified.'),
+      p('The Network screen shows one snapshot of the study area. Scroll or double-click to zoom and drag to pan. Click any place on the map to open it on Google Maps in your browser, with a pin and the traffic of this moment. Every step of the zoom is a zoom level of the map service, so at each size the map looks as on the service\'s own page. Beyond the closest level it is only magnified.'),
       table(['Mode', 'What you see'], [
         ['Traffic view', 'The map with its traffic, as the service showed it at the time of the snapshot: green free flow, amber slow, red heavy, dark red severe. Rings and numbers are off, so that nothing covers the map.'],
         ['Normal map', 'The same map without traffic, for reading streets and labels.'],
@@ -162,7 +162,7 @@
       note('"Only one zoom level stored" below the time: this snapshot has only the picture that is analysed, and is shown from it at every size; with the whole area in view its names are small. That applies to snapshots from versions before 2.8, and to those taken while the tiles for display were switched off or did not arrive. They cannot be completed afterwards, because past traffic cannot be loaded again. The figures do not depend on it.'),
       img('network', 'Network: one snapshot, with its figures and its most congested roads on the right'),
       h3('Spot window'),
-      p('Click a ring or a spot in the list. The window shows the spot in all three modes, its surroundings within a chosen distance, and "This area through the day": a strip with one cell per snapshot, darker where the same area is more congested. Click a cell, or use ← and →, to follow the same place through time; ↑ and ↓ step through spots.'),
+      p('Click a spot in the list, or hold Shift and click its ring. The window shows the spot in all three modes, its surroundings within a chosen distance, and "This area through the day": a strip with one cell per snapshot, darker where the same area is more congested. Click a cell, or use ← and →, to follow the same place through time; ↑ and ↓ step through spots.'),
       h3('Time bar'),
       p('Day chips choose the day. The chart shows congested road length (or the congestion index before the road network is fetched) for every snapshot; a snapshot without any traffic colour is a gap, not a zero; click or drag on it to jump. Play runs the time-lapse at the chosen frames per second.'),
       h3('Time-lapse video'),
@@ -301,8 +301,9 @@
         ['compare travel times 9 and 10 dec', 'Both days, counted only where both have a reading of the same subpath at the same time of day.'],
       ]),
       p('The figures of these answers are the ones of the screens Hotspots, Dashboard and Travel times: Ask Argus uses the same calculations.'),
-      h3('Claude mode'),
-      p('With an Anthropic API key in Settings, other questions go to Claude (default Claude Opus 5.5). Argus sends a text digest of this project: snapshot figures, corridor and junction rankings, the surroundings of the top corridors and the travel times of the subpaths, plus your question. Images are not sent. Claude is told to answer from that digest only and to present causes as leads to verify. Each question is billed to your Anthropic account.'),
+      h3('Questions in your own words: Gemini or Claude'),
+      p('With a Gemini or an Anthropic API key in Settings, other questions go to a language model. Choose it with the button beside the title of Ask Argus, or in Settings: Gemini (default Gemini Helium) or Claude (default Claude Opus 5.5). If the chosen model has no key, the default model of the key you have is used. Argus sends a text digest of this project: snapshot figures, corridor and junction rankings, the surroundings of the top corridors and the travel times of the subpaths, plus your question. Images are not sent. The model is told to answer from that digest only and to present causes as leads to verify. Each question is billed to your own account with Google or Anthropic.'),
+      p('Some Gemini models also work with a free key, within small limits. With a free key, Google may use what is sent to improve its products, and people may read it. Use a key with billing for confidential studies.'),
       p('If Claude declines a request for safety reasons, Argus asks the API to retry it on Anthropic\'s recommended fallback model automatically (Opus and Sonnet).'),
     ]);
     sec('filters', 'Using the filter bar', [
@@ -392,6 +393,7 @@
         ['OpenStreetMap', '© OpenStreetMap contributors, Open Database Licence (ODbL). Credit OSM on maps and reports.'],
         ['ESA WorldCover 2021 v200', '© ESA WorldCover project 2021, CC BY 4.0.'],
         ['Base map (Spatial, Capture)', 'OpenStreetMap standard tiles, shown in grey. © OpenStreetMap contributors. Light interactive use only, under the OSM tile usage policy; for heavy or commercial use switch to a commercial tile provider.'],
+        ['Gemini (optional, Ask Argus)', 'Gemini API of Google under your own account and terms.'],
         ['Claude (optional, Ask Argus)', 'Anthropic API under your own account and terms.'],
       ]),
       h3('Software'),
@@ -495,7 +497,8 @@
         ['Public OpenStreetMap data servers (Overpass)', 'The extent of the study area.', 'When the road network is fetched. Several servers, run by different organisations, are tried in turn.'],
         ['Place search (Nominatim, Photon, or your own server)', 'The text you search for.', 'When you search for a place.'],
         ['ESA WorldCover (files on Amazon S3)', 'Which pieces of the land-cover files are needed.', 'When land cover is fetched.'],
-        ['Google Maps', 'The coordinates of one place, opened in your browser.', 'Only when you press "Open in Google Maps" or "Compare on Google Maps".'],
+        ['Google Maps', 'The coordinates of one place, opened in your browser.', 'Only when you click a place on the Network map, or press "Open in Google Maps" or "Compare on Google Maps".'],
+        ['Google Gemini (optional)', 'Your question and a text summary of the project, no images.', 'Only when a question goes to a Gemini model with your key.'],
         ['Anthropic (optional)', 'Your question and a text summary of the project, no images.', 'Only when an API key is set and a question goes to Claude.'],
       ]),
       p('Imported boundary files, subpath tables and collector files are read on this computer only. Argus sends no usage statistics.'),

@@ -3,7 +3,9 @@
 .chat-h .t { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
 .chat-h .s { color: var(--ink-2); font-size: 12px; margin-top: 2px; }
 .mode-chip { margin-left: auto; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; padding: 2px 8px; border-radius: 10px; background: var(--plane); color: var(--ink-2); text-transform: uppercase; }
-.mode-chip.ai { background: #EAF2FD; color: #1B5FB0; }
+.mode-chip.ai { background: #EAF2FD; color: #1B5FB0; text-transform: none; letter-spacing: 0; font-size: 11.5px; }
+button.mode-chip { display: inline-flex; align-items: center; gap: 3px; border: 0; cursor: pointer; font-family: inherit; white-space: nowrap; }
+button.mode-chip:hover { filter: brightness(.96); }
 .msgs { flex: 1; overflow: auto; padding: 14px 14px 6px; display: flex; flex-direction: column; gap: 10px; }
 .msg { max-width: 92%; border-radius: 12px; padding: 9px 12px; font-size: 13px; line-height: 1.5; }
 .msg.me { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: 4px; }

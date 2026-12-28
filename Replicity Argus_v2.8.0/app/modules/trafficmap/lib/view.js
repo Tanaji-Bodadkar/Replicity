@@ -15,7 +15,7 @@ const L = require('./maplevels');
 
 const MAGIC = Buffer.from('ARGVIEW1'), MISSING = 0, SAME = 1, OVER = 2, WHOLE = 3;
 const MAX_AGE = 30 * 864e5;                  // of a generation of the base map
-const TIME = 90000;                          // for all display tiles of a snapshot; what has not arrived by then is left out
+const TIME = 120000;                         // for all display tiles of a snapshot; what has not arrived by then is left out
 
 // ---------- the file ----------
 // levels: [{ z, x0, y0, nx, ny }], tiles: for each level its tiles row by row as [kind, bytes]

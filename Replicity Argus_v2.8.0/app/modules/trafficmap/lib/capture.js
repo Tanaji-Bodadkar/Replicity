@@ -32,14 +32,15 @@ const SENS = {
 let keys = {};           // provider -> API key (set by main from settings)
 function setKeys(k) { keys = k || {}; }
 const hasKey = provider => !!keys[provider];
-// What is stored for the eye besides the analysed picture (setting mapDetail): the map at every zoom, also one or two levels
-// closer than the project's zoom, or nothing.
-const CLOSER = { map: 0, map1: 1, map2: 2 };
+// What is stored for the eye besides the analysed picture (setting mapDetail): the map at every zoom, as close as is reasonable
+// for the size of the study area (map), up to the project's zoom (map0), one or two levels closer (map1, map2), or nothing (off).
+const CLOSER = { map0: 0, map1: 1, map2: 2 };
 let detail = () => 'map';
 function setDetail(fn) { detail = fn; }
 function viewLevels(project, grid) {
-  const prov = PROVIDERS[project.provider] || PROVIDERS.google, closer = CLOSER[detail()];
-  return prov.view && closer !== undefined && project.bbox ? LV.plan(grid, project.bbox, closer) : [];
+  const prov = PROVIDERS[project.provider] || PROVIDERS.google, want = detail(), closer = CLOSER[want];
+  if (!prov.view || !project.bbox) return [];
+  return want === 'map' ? LV.best(grid, project.bbox) : closer !== undefined ? LV.plan(grid, project.bbox, closer) : [];
 }
 let memory = platform.memoryProfile();
 function setMemoryProfile(m) { memory = m || memory; }
@@ -259,7 +260,9 @@ async function fetchView(project, grid, prov, fopts, prog, until) {
 }
 
 // opts.room: how long this snapshot may take (ms) without holding up another round; the tiles for display have to fit into it.
-const REST_OF_ROUND = 8000;   // for the analysis after the last tile
+// After the last tile: the analysis, and storing the tiles for display. When time is short fewer of them arrive, and storing is quicker.
+const REST_OF_ROUND = 8000, STORE_TILE_MS = 14;
+const restOf = (room, shown) => Math.min(REST_OF_ROUND + shown * STORE_TILE_MS, Math.max(REST_OF_ROUND, room * 0.4));
 async function captureFrame(project, opts = {}) {
   const t0 = Date.now();
   const prov = PROVIDERS[project.provider] || PROVIDERS.google;
@@ -278,7 +281,7 @@ async function captureFrame(project, opts = {}) {
   const st = img.stitch(tiles, grid.nx, grid.ny);
   tiles.length = 0; // release the tile bitmaps before analysis
   const takenAt = opts.takenAt ? new Date(opts.takenAt) : new Date();
-  const shot = await fetchView(project, grid, prov, fopts, prog, opts.room == null ? Infinity : t0 + opts.room - REST_OF_ROUND);
+  const shot = await fetchView(project, grid, prov, fopts, prog, opts.room == null ? Infinity : t0 + opts.room - restOf(opts.room, LV.count(viewLevels(project, grid))));
   // Write into "<HHMM>.partial" and rename at the end: an interrupted capture never leaves a broken snapshot.
   const fdir = P.framePath(project.id, date, hhmm);
   const tmp = fdir + '.partial';

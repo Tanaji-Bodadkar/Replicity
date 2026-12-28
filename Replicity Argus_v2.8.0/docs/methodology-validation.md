@@ -27,7 +27,7 @@ Each snapshot is a folder `frames/<YYYY-MM-DD>/<HHMM>/`, named after the schedul
 | File | Kind | Content |
 |---|---|---|
 | `traffic.png` (`overlay.png` for overlay providers) | **Original** | The map image exactly as the provider delivered it |
-| `view.bin` | Display only | The provider's tiles of all zoom levels from that of the project up to the whole study area, in double resolution, as differences to `base/view/`. Nothing is calculated from them. |
+| `view.bin` | Display only | The provider's tiles of all zoom levels from up to two closer than that of the project up to the whole study area, in double resolution, as differences to `base/view/`. Nothing is calculated from them. |
 | `preview.jpg`, `mask.png`, `marked.jpg` | Derived | Preview, congestion mask, congested roads marked |
 | `obs.bin` | Derived | Colour class per 20 m along every OpenStreetMap way |
 | `frame.json` | Derived | Capture time (UTC), tile grid, provider, statistics, link summary, processing times |

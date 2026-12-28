@@ -3,7 +3,7 @@
    Traffic view and Normal map show the map as the map service does (mapviewer.js). What Argus found is drawn on it in the
    view "Congested roads marked", and in the others when the user switches it on. */
 (function () {
-  const { el, $, clear, icon, fmt, hm, tip } = A;
+  const { el, $, clear, icon, fmt, hm, tip, toast } = A;
   const S = A.S;
 
   // The congested spot at a position of the map; the smallest one when they overlap.
@@ -110,6 +110,10 @@
     const { w, h } = v.size(), c = v.toFull(w / 2, h / 2), p = A.pxToLatLon(fr.grid, c.x, c.y);
     return `https://www.google.com/maps/@?api=1&map_action=map&center=${p.lat.toFixed(6)},${p.lon.toFixed(6)}&zoom=${Math.round(fr.grid.z + Math.log2(v.s))}&basemap=roadmap&layer=traffic`;
   };
+  // One place on Google Maps: a pin, and the traffic of this moment. The last part of the address switches the traffic on; Google
+  // does not document it, and without it the page still shows the place.
+  A.googlePlaceUrl = (lat, lon) => { const p = `${lat.toFixed(6)},${lon.toFixed(6)}`; return `https://www.google.com/maps/place/${p}/@${p},17z/data=!5m1!1e1`; };
+  A.openPlace = (lat, lon) => { argus.openExternal(A.googlePlaceUrl(lat, lon)); toast(`${lat.toFixed(5)}, ${lon.toFixed(5)} opens in Google Maps in your browser`, 'info'); };
   let viewer, panel, stampEl, plainEl, emptyEl, legendEl, creditEl;
   const segBtns = {};
   A.initNetwork = function () {
@@ -134,7 +138,8 @@
     v.append(head, el('div.vbody', host, panel));
     viewer = new A.MapViewer(host, {
       hit: spotAt, onPick: sp => A.openSpot({ date: S.frame.date, hhmm: S.frame.hhmm, spotId: sp.id }),
-      onHover: (h, e) => (h ? tip(e.clientX, e.clientY, el('span', el('b', `Spot ${h.id}`), ' ', el('span.t2', `${h.label || ''}${h.label ? ' · ' : ''}${h.level}`))) : tip(0, 0, null)),
+      onClick: p => { const q = A.pxToLatLon(viewer.fr.grid, p.x, p.y); A.openPlace(q.lat, q.lon); },
+      onHover: (h, e) => (h ? tip(e.clientX, e.clientY, el('span', el('b', `Spot ${h.id}`), ' ', el('span.t2', `${h.label || ''}${h.label ? ' · ' : ''}${h.level}`), el('div.t2', 'Click: Google Maps · Shift + click: details'))) : tip(0, 0, null)),
       overlay(ctx, v, at) {
         const dim = v.mode === 'marked' ? 0.3 : 0, size = v.size();
         // Without a boundary the whole analysed picture counts: what lies around it was not looked at.

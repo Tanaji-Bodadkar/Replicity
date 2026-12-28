@@ -116,6 +116,7 @@ ARGUS works without any key. Keys are only needed for these services, and are en
 |---|---|---|
 | Mapbox access token | Travel times of subpaths. Requests are billed to your Mapbox account; the Start Capture window shows their number beforehand. | <https://console.mapbox.com/account/access-tokens/> |
 | TomTom | Traffic map snapshots from TomTom instead of Google | <https://developer.tomtom.com> |
+| Google Gemini | Questions in your own words in *Ask Argus*, as an alternative to Anthropic. Some models work with a free key; Google may then use what is sent to improve its products. | <https://aistudio.google.com/apikey> |
 | Anthropic | Free questions in *Ask Argus*. Each one is billed to your Anthropic account. Without a key, *Ask Argus* answers the questions listed in the manual on your computer. | <https://console.anthropic.com> |
 
 Keys are stored encrypted for your user account (Windows data protection; on Linux the system keyring). On Linux
@@ -127,7 +128,7 @@ without a keyring they are only obfuscated, and Settings says so.
 | Mapbox Directions | Travel times: sends the start and end coordinates of the subpaths |
 | OpenStreetMap: Overpass, Nominatim or Photon, map tiles | Road network, place search, background map |
 | ESA WorldCover | Land cover |
-| Anthropic API (optional) | *Ask Argus*: sends your question and a text summary of the project (figures of the snapshots and travel times, names and positions of roads and junctions), no images |
+| Gemini API or Anthropic API (optional) | *Ask Argus*: sends your question and a text summary of the project (figures of the snapshots and travel times, names and positions of roads and junctions), no images |
 
 > **Licence of the traffic source.** Google's terms do not allow automated capture or storage of its map tiles. Use that
 > source only for internal research and evaluation, and switch to a licensed one such as TomTom before commercial use.
@@ -238,7 +239,7 @@ of a line to use it, and restart ARGUS.
 |---|---|
 | `ARGUS_DISABLE_GPU=1` | Draws without the graphics card |
 | `ARGUS_FFMPEG=…` | Full path of the ffmpeg program to use |
-| `ARGUS_MAPBOX_ACCESS_TOKEN=…`, `ARGUS_TOMTOM_API_KEY=…`, `ARGUS_ANTHROPIC_API_KEY=…` | Keys as plain text, used instead of those in Settings |
+| `ARGUS_MAPBOX_ACCESS_TOKEN=…`, `ARGUS_TOMTOM_API_KEY=…`, `ARGUS_ANTHROPIC_API_KEY=…`, `ARGUS_GEMINI_API_KEY=…` | Keys as plain text, used instead of those in Settings |
 | `ARGUS_OVERPASS_URL=…` | Your own Overpass server for the road network |
 | `ARGUS_SANDBOX=1`, `ARGUS_NO_SANDBOX=1` | Linux: forces the browser sandbox on or off |
 | `HTTPS_PROXY=…` | Proxy for the downloads of setup |
