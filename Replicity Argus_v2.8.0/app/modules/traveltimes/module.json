@@ -1,0 +1,38 @@
+{
+  "name": "Travel times",
+  "about": "Travel times of the subpaths from Mapbox: collecting, import, analysis and exports.",
+  "order": 140,
+  "needs": ["subpaths"],
+  "uses": ["explain", "captures", "links", "dashboard", "manual"],
+  "views": [
+    {
+      "id": "traveltimes",
+      "label": "Travel times",
+      "icon": "clock",
+      "title": "Travel times of the subpaths, collected from Mapbox",
+      "player": false,
+      "place": 100
+    }
+  ],
+  "ui": {
+    "scripts": ["lib/ttmath.js", "lib/ttexplain.js", "ui/token.js", "ui/traveltimes.js", "ui/settings.js"],
+    "styles": ["ui/traveltimes.css"],
+    "start": ["initTravelTimes"]
+  },
+  "commands": {
+    "mapbox.check(token)": "mapbox:check",
+    "travelTimes.stats(id)": "tt:stats",
+    "travelTimes.analyse(id, q, compareQ)": "tt:analyse",
+    "travelTimes.series(id, subpathId, q)": "tt:series",
+    "travelTimes.records(id, q, options)": "tt:records",
+    "travelTimes.lines(id, hashes)": "tt:lines",
+    "travelTimes.links(id, hashes)": "tt:links",
+    "travelTimes.settings(id, patch)": "tt:settings",
+    "travelTimes.pick(id)": "tt:pick",
+    "travelTimes.importFiles(id, token)": "tt:import",
+    "travelTimes.export(id, kind, q)": "tt:export"
+  },
+  "events": {
+    "travelTimes": "traveltimes:changed"
+  }
+}

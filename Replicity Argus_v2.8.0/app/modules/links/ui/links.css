@@ -1,0 +1,7 @@
+/* Road links: styles of this module (app/modules/links). What every screen shares is in app/core/css/app.css. */
+.panel.lv-panel.lv-wide { width: 540px; }
+.lv-audit { display: grid; gap: 4px; margin-top: 8px; font-size: 12px; max-height: 220px; overflow: auto; }
+.lv-audit > div { padding: 4px 6px; border-left: 2px solid var(--line); }
+.lv-check { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; cursor: pointer; }
+.lv-rw { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin: 8px 0 0 24px; }
+.lv-rw label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }

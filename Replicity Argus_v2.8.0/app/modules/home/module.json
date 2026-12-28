@@ -1,0 +1,12 @@
+{
+  "name": "Start screen",
+  "about": "The list of projects, new projects and project details.",
+  "order": 180,
+  "needs": [],
+  "uses": ["explain", "places", "trafficmap", "captures", "wards", "subpaths", "manual"],
+  "ui": {
+    "scripts": ["ui/newproject.js", "ui/home.js"],
+    "styles": ["ui/home.css"],
+    "start": []
+  }
+}

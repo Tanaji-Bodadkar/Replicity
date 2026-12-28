@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' argus: data: blob: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self' argus:">
+  <title>Replicity | Argus</title>
+  <link rel="stylesheet" href="node_modules/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="core/css/app.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <img src="assets/wordmark-white.png" alt="Replicity">
+      <span class="sep"></span>
+      <span class="product">ARGUS</span>
+      <span class="tag">Congestion intelligence</span>
+    </div>
+    <button id="homeBtn" class="tb-icon home-btn" title="All projects (Ctrl+Shift+H)" aria-label="All projects"></button>
+    <button id="projBtn" class="proj-btn" title="Projects"></button>
+    <div class="spacer"></div>
+    <div id="capPill" class="cap-pill" data-part="captures" title="Capture status - open Capture"></div>
+    <button id="exportBtn" data-part="exports" class="tb-btn2" title="Export data, GIS layers, video, boundary or the whole project"></button>
+    <button id="chatToggle" data-part="askargus" class="tb-btn" title="Show or hide Ask Argus"></button>
+    <button id="settingsBtn" class="tb-icon" title="Settings"></button>
+  </header>
+  <div id="body">
+    <nav id="rail"></nav>
+    <main id="main"></main>
+    <aside id="chat" data-part="askargus"></aside>
+  </div>
+  <footer id="timebar"></footer>
+
+  <script src="node_modules/leaflet/dist/leaflet.js"></script>
+  <!-- shared with the main process: study area, coordinates, schedules, charts -->
+  <script src="core/lib/aoi.js"></script>
+  <script src="core/lib/coords.js"></script>
+  <script src="core/lib/areacheck.js"></script>
+  <script src="core/lib/schedule.js"></script>
+  <script src="core/lib/capturejob.js"></script>
+  <script src="core/lib/charts.js"></script>
+  <!-- the frame of the window; loader.js adds the scripts, styles and screens of the modules (app/modules/*/module.json) -->
+  <script src="core/ui/bridge.js"></script>
+  <script src="core/ui/ui.js"></script>
+  <script src="core/ui/parts.js"></script>
+  <script src="core/ui/contracts.js"></script>
+  <script src="core/ui/loader.js"></script>
+  <script src="core/ui/state.js"></script>
+  <script src="core/ui/kit.js"></script>
+  <script src="core/ui/filter.js"></script>
+  <script src="core/ui/timebar.js"></script>
+  <script src="core/ui/shell.js"></script>
+  <script src="core/ui/settings.js"></script>
+</body>
+</html>

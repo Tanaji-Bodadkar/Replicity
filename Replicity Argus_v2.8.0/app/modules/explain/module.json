@@ -1,0 +1,12 @@
+{
+  "name": "Explanations",
+  "about": "What every figure means: definitions, formulas, sources and the ⓘ next to it.",
+  "order": 10,
+  "needs": [],
+  "uses": ["traveltimes", "manual"],
+  "ui": {
+    "scripts": ["lib/metrics/basis.js", "lib/metrics/traveltime.js", "lib/metrics/examples.js", "lib/metrics/registry.js", "lib/explain.js", "lib/figures.js", "lib/interpret.js", "ui/explain.js"],
+    "styles": ["ui/explain.css"],
+    "start": []
+  }
+}

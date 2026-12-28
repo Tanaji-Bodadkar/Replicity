@@ -1,0 +1,9 @@
+# Windows needs CRLF in batch files, Linux needs LF in shell scripts, whatever system they are checked out on.
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf
+*.js text eol=lf
+*.exe binary
+*.ico binary
+*.png binary
+*.xlsx binary

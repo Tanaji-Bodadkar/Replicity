@@ -1,0 +1,51 @@
+/* Traffic map: styles of this module (app/modules/trafficmap). What every screen shares is in app/core/css/app.css. */
+.toggle { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-weight: 500; font-size: 12.5px; }
+.toggle.on { color: var(--navy); border-color: #F0C68E; background: var(--orange-wash); }
+
+/* ---------- KPI tiles ---------- */
+.hero { padding: 16px 16px 14px; border-bottom: 1px solid var(--line-2); }
+.hero .lab { font-size: 12px; color: var(--ink-2); font-weight: 500; }
+.hero .val { font-size: 46px; font-weight: 600; letter-spacing: -.02em; line-height: 1.05; margin-top: 4px; }
+.hero .val small { font-size: 18px; font-weight: 500; color: var(--ink-2); margin-left: 4px; letter-spacing: 0; }
+.hero .val.none { font-size: 30px; color: var(--ink-2); }
+.hero .delta { font-size: 12px; margin-top: 4px; color: var(--ink-2); }
+.hero-now { font-size: 12.5px; line-height: 1.45; margin-top: 9px; color: var(--ink); }
+.hero .lab .ex-ico, .tile .lab .ex-ico { margin-top: -3px; margin-bottom: -2px; }
+.delta .up { color: #B42318; font-weight: 600; }
+.delta .down { color: #067647; font-weight: 600; }
+.tile { padding: 11px 16px 12px; border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.tile:nth-child(2n) { border-right: 0; }
+.tile:nth-last-child(-n+2) { border-bottom: 0; }
+.tile .lab { font-size: 11.5px; color: var(--ink-2); }
+.tile .val { font-size: 20px; font-weight: 600; margin-top: 2px; }
+.tile .val small { font-size: 12px; color: var(--ink-2); font-weight: 500; margin-left: 2px; }
+
+/* The display tiles as a layer of a Leaflet map: neighbours add up where they share a pixel of the screen, so that no line is
+   seen between them. Leaflet does the same for tiles that are images. */
+.leaflet-container canvas.leaflet-tile { mix-blend-mode: plus-lighter; }
+
+/* ---------- network viewer ---------- */
+.viewer { flex: 1; position: relative; min-width: 0; background: #E9EDF2; overflow: hidden; }
+.viewer canvas { position: absolute; left: 0; top: 0; display: block; }
+.viewer .stamp { position: absolute; left: 16px; top: 14px; background: rgba(18, 38, 58, .88); color: #fff; padding: 7px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; letter-spacing: .01em; pointer-events: none; display: flex; gap: 10px; align-items: center; }
+.viewer .stamp .d { color: var(--navy-ink); font-weight: 500; }
+.viewer .plain-look { position: absolute; left: 16px; top: 54px; display: flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 6px; background: rgba(255, 255, 255, .94); color: var(--ink-2); font: inherit; font-size: 11.5px; }
+.viewer .plain-look:hover { color: var(--ink); background: var(--surface); }
+/* Legend and origin of the map share one line; with little room the legend stands above. */
+.viewer .mapfoot { position: absolute; left: 16px; right: 58px; bottom: 14px; display: flex; flex-wrap: wrap-reverse; align-items: flex-end; gap: 6px 12px; pointer-events: none; }
+.viewer .legend { background: rgba(255, 255, 255, .94); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; display: flex; gap: 12px; font-size: 11.5px; color: var(--ink-2); pointer-events: none; }
+.viewer .credit { margin-left: auto; pointer-events: auto; display: flex; align-items: center; gap: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(255, 255, 255, .88); color: #3C4043; font-size: 11px; }
+.viewer .credit button { display: inline-flex; align-items: center; gap: 3px; padding: 0; border: 0; background: none; color: #1A5FB4; font: inherit; }
+.viewer .credit button:hover { text-decoration: underline; }
+.viewer .zoomctl { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-1); }
+.zoomctl button { width: 34px; height: 32px; border: 0; background: transparent; display: grid; place-items: center; color: var(--ink-2); }
+.zoomctl button:hover { background: var(--hover); color: var(--ink); }
+.zoomctl button + button { border-top: 1px solid var(--line); }
+.viewer .empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-2); text-align: center; }
+.empty-box { max-width: 420px; }
+.empty-box h2 { font-size: 17px; color: var(--ink); margin: 12px 0 6px; }
+@media (max-height: 760px) {
+  .hero .val { font-size: 38px; }
+}
+/* The legend on the map image lets clicks through to the map, its icons take them. */
+.viewer .legend .ex-ico { pointer-events: auto; width: 16px; height: 16px; margin: -3px 0 -3px 2px; }

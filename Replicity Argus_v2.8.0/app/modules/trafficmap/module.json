@@ -1,0 +1,29 @@
+{
+  "name": "Traffic map",
+  "about": "Snapshots of the live traffic map: download, colours, and the Network screen that shows them.",
+  "order": 40,
+  "needs": [],
+  "uses": ["explain", "roads", "spatial", "hotspots", "video", "home", "manual"],
+  "views": [
+    {
+      "id": "network",
+      "label": "Network",
+      "icon": "network",
+      "key": "2",
+      "place": 20
+    }
+  ],
+  "cli": ["reanalyse"],
+  "ui": {
+    "scripts": ["lib/maplevels.js", "ui/mappicture.js", "ui/mapviewer.js", "ui/network.js", "ui/settings.js"],
+    "styles": ["ui/trafficmap.css"],
+    "start": ["initNetwork"]
+  },
+  "commands": {
+    "frames.crop(id, query)": "frame:crop",
+    "frames.viewTiles(id, date, hhmm, zoom, part)": "view:tiles",
+    "frames.viewBase(id, generation, zoom, part)": "view:base",
+    "capture.estimate(spec)": "capture:estimate",
+    "analysis.reanalyse(id)": "analysis:reanalyse"
+  }
+}

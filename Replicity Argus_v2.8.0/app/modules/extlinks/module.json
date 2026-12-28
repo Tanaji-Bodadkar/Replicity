@@ -1,0 +1,21 @@
+{
+  "name": "External links",
+  "about": "Link sets from other sources (a city GIS layer, a model network) and their crosswalk to Argus links.",
+  "order": 110,
+  "needs": ["links"],
+  "uses": ["explain", "exports", "subpaths"],
+  "ui": {
+    "scripts": ["ui/extlinks.js"],
+    "styles": ["ui/extlinks.css"],
+    "start": []
+  },
+  "commands": {
+    "extlinks.pick(id, options)": "extlinks:pick",
+    "extlinks.import(id, token, options)": "extlinks:import",
+    "extlinks.list(id)": "extlinks:list",
+    "extlinks.get(id, setId, q)": "extlinks:get",
+    "extlinks.edit(id, setId, edit)": "extlinks:edit",
+    "extlinks.remove(id, setId)": "extlinks:remove",
+    "extlinks.export(id, setId, kind, q)": "extlinks:export"
+  }
+}

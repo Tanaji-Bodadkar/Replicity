@@ -1,0 +1,37 @@
+{
+  "name": "Road links",
+  "about": "Statistics per road link: derivation, metrics, corrections, and the Links screen.",
+  "order": 90,
+  "needs": [],
+  "uses": ["explain", "roads", "exports", "extlinks", "subpaths", "validation"],
+  "views": [
+    {
+      "id": "links",
+      "label": "Links",
+      "icon": "road",
+      "key": "6",
+      "place": 60
+    }
+  ],
+  "ui": {
+    "scripts": ["ui/linkdata.js", "ui/linksview.js"],
+    "styles": ["ui/links.css"],
+    "start": ["initLinks"]
+  },
+  "commands": {
+    "links.summary(id)": "links:summary",
+    "links.analyse(id, q)": "links:analyse",
+    "links.geometry(id)": "links:geometry",
+    "links.series(id, linkId, q)": "links:series",
+    "links.registry(id, linkId)": "links:registry",
+    "links.corrections(id, linkId)": "links:corrections",
+    "links.correct(id, correction)": "links:correct",
+    "links.settings(id, settings)": "links:settings",
+    "links.prepare(id)": "links:prepare",
+    "links.cancelPrepare(id)": "links:prepareCancel",
+    "links.export(id, kind, q, options)": "links:export"
+  },
+  "events": {
+    "linksPrepare": "links:prepare"
+  }
+}

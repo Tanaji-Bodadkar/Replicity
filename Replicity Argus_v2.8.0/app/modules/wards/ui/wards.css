@@ -1,0 +1,15 @@
+/* Wards: styles of this module (app/modules/wards). What every screen shares is in app/core/css/app.css. */
+.wr { display: flex; flex-direction: column; gap: 8px; }
+.wr-filter { flex: 1; }
+.wr-list { display: flex; flex-direction: column; max-height: 300px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.wr-row { display: flex; align-items: center; gap: 8px; padding: 5px 9px; border-bottom: 1px solid var(--line-2); font-size: 12px; cursor: pointer; }
+.wr-row:last-child { border-bottom: 0; }
+.wr-row:hover { background: var(--hover); }
+.wr-row .wr-n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wr-row .wr-no { color: var(--ink-3); font-size: 11px; }
+.wr-row .wr-a { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.wr-row.bad { color: #B42318; cursor: default; }
+.ward-lbl span { display: inline-block; transform: translate(-50%, -50%); white-space: nowrap; font-size: 11px; font-weight: 600; color: #12263A; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 2px #fff; pointer-events: none; }
+.lv-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.lv-mini td, .lv-mini th { padding: 5px 6px; }
+.lv-mini th { position: static; cursor: default; }

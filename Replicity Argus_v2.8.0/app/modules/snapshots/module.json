@@ -1,0 +1,44 @@
+{
+  "name": "Snapshots",
+  "about": "The stored snapshots: gallery, quality checks, review, reprocessing, deletion, and the Data screen.",
+  "order": 150,
+  "needs": [],
+  "uses": ["explain", "roads", "trafficmap", "links", "dashboard", "validation"],
+  "views": [
+    {
+      "id": "gallery",
+      "label": "Snapshots",
+      "icon": "image",
+      "key": "8",
+      "ownKeys": true,
+      "place": 80
+    },
+    {
+      "id": "dataquality",
+      "label": "Data",
+      "icon": "columns",
+      "title": "Data quality and coverage",
+      "place": 110
+    }
+  ],
+  "ui": {
+    "scripts": ["ui/gallery.js", "ui/dataquality.js"],
+    "styles": ["ui/snapshots.css"],
+    "start": ["initGallery", "initDataQuality"]
+  },
+  "commands": {
+    "snapshots.list(id)": "snapshots:list",
+    "snapshots.qa(id)": "snapshots:qa",
+    "snapshots.thumb(id, key)": "snapshots:thumb",
+    "snapshots.detail(id, key)": "snapshots:detail",
+    "snapshots.setState(id, keys, state, reason)": "snapshots:setState",
+    "snapshots.reprocess(id, keys)": "snapshots:reprocess",
+    "snapshots.reprocessCancel(id)": "snapshots:reprocessCancel",
+    "snapshots.remove(id, keys, reason)": "snapshots:delete",
+    "snapshots.openFolder(id, key)": "snapshots:openFolder",
+    "snapshots.audit(id)": "snapshots:audit"
+  },
+  "events": {
+    "snapshotsJob": "snapshots:job"
+  }
+}

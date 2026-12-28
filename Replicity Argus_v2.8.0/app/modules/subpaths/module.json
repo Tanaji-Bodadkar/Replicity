@@ -1,0 +1,24 @@
+{
+  "name": "Subpaths",
+  "about": "Paths from a start to an end over the road network, and the traffic along them.",
+  "order": 120,
+  "needs": [],
+  "uses": ["explain", "exports", "links", "extlinks"],
+  "ui": {
+    "scripts": ["ui/subpaths.js"],
+    "styles": ["ui/subpaths.css"],
+    "start": []
+  },
+  "commands": {
+    "subpaths.list(id)": "subpaths:list",
+    "subpaths.pick(id, options)": "subpaths:pick",
+    "subpaths.preview(id, token, choice)": "subpaths:preview",
+    "subpaths.import(id, token, choice, mode)": "subpaths:import",
+    "subpaths.save(id, item, options)": "subpaths:save",
+    "subpaths.remove(id, ids, reason)": "subpaths:remove",
+    "subpaths.settings(id, settings)": "subpaths:settings",
+    "subpaths.route(id, def)": "subpaths:route",
+    "subpaths.analyse(id, q, detail)": "subpaths:analyse",
+    "subpaths.export(id, kind, q)": "subpaths:export"
+  }
+}

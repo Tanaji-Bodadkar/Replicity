@@ -1,0 +1,45 @@
+/* Road network: styles of this module (app/modules/roads). What every screen shares is in app/core/css/app.css. */
+.jn { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--line-2); }
+.jn:first-child { border-top: 0; padding-top: 0; }
+.jn .ic { width: 30px; height: 30px; border-radius: 8px; background: var(--plane); display: grid; place-items: center; color: var(--navy); flex: none; }
+.jn .t1 { font-weight: 600; font-size: 12.5px; }
+.jn .t2 { color: var(--ink-2); font-size: 11.5px; }
+.sig { padding: 9px 0; border-top: 1px solid var(--line-2); }
+.sig:first-child { border-top: 0; padding-top: 0; }
+.sig .t1 { font-weight: 600; font-size: 12.5px; display: flex; align-items: center; gap: 8px; }
+.sig .t2 { color: var(--ink-2); font-size: 12px; margin-top: 3px; }
+.str { font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 9px; margin-left: auto; white-space: nowrap; }
+.str.Strong { background: #FDE8E7; color: #A3241B; }
+.str.Moderate { background: #FEF3DC; color: #8A5300; }
+.str.Possible { background: var(--plane); color: var(--ink-2); }
+.place { display: grid; grid-template-columns: 20px 1fr auto; gap: 8px; align-items: center; font-size: 12px; padding: 3px 0; }
+.place .ic { color: var(--ink-2); }
+.place .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.place .nm small { color: var(--ink-3); margin-left: 4px; }
+.place .d { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.strip-row { position: relative; display: flex; align-items: center; gap: 10px; padding: 6px 14px; min-height: 40px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--ink); }
+.strip-row > svg.i { color: var(--ink-2); flex: none; }
+.strip-row > .spin { color: var(--orange); flex: none; }
+.strip-row.warn { background: #FFF6E6; color: #7A4B00; }
+.strip-row.warn > svg.i { color: #B86E00; }
+.strip-t { flex: 1; min-width: 0; line-height: 1.4; }
+.strip-hint { color: var(--ink-2); margin-left: 10px; }
+.strip-a { display: flex; gap: 6px; flex: none; }
+.strip-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; background: var(--line); }
+.strip-bar i { display: block; height: 100%; background: var(--orange); transition: width .3s; }
+.strip-bar.indet i { width: 35%; animation: indet 1.2s ease-in-out infinite; }
+@media (max-width: 1280px) { .strip-hint { display: none; } }
+/* "Getting this project ready" (modules/roads/ui/status.js) */
+.ready { width: min(560px, calc(100vw - 160px)); text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px 10px; color: var(--ink); }
+.ready h2 { font-size: 17px; margin: 0 0 4px; }
+.ready p { margin: 0 0 8px; color: var(--ink-2); }
+.ready ol { list-style: none; margin: 0; padding: 0; }
+.ready .ready-tt a { color: var(--series-1); }
+.ready .ready-tt { margin: 0; padding: 12px 0; border-top: 1px solid var(--line-2); font-size: 12.5px; }
+.ready li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line-2); }
+.rd-i { width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--plane); color: var(--ink-2); border: 1px solid var(--line); }
+.ready li.ok .rd-i { background: #ECFDF3; color: #067647; border-color: #A6F4C5; }
+.ready li.warn .rd-i { background: #FEF0C7; color: #93370D; border-color: #F6D9A8; }
+.ready li.busy .rd-i { color: var(--orange); }
+.rd-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.rd-t span { color: var(--ink-2); font-size: 12.5px; line-height: 1.4; }

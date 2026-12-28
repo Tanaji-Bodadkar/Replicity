@@ -1,0 +1,20 @@
+{
+  "name": "Places and boundaries",
+  "about": "Place search, study boundaries from files, and drawing them on a map.",
+  "order": 20,
+  "needs": [],
+  "uses": [],
+  "ui": {
+    "scripts": ["ui/mapsearch.js", "ui/aoieditor.js", "ui/settings.js"],
+    "styles": ["ui/places.css"],
+    "start": []
+  },
+  "commands": {
+    "geocode.search(text, options)": "geocode:search",
+    "geocode.info()": "geocode:info",
+    "aoi.import(options)": "aoi:import",
+    "aoi.merge(candidates)": "aoi:merge",
+    "aoi.simplify(geometry, maxCorners)": "aoi:simplify",
+    "aoi.dissolve(geometries)": "aoi:dissolve"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Validation",
+  "about": "Comparing what Argus saw with reference data and with a reviewed sample.",
+  "order": 160,
+  "needs": ["links"],
+  "uses": ["explain", "trafficmap", "snapshots"],
+  "views": [
+    {
+      "id": "validation",
+      "label": "Validation",
+      "icon": "shield",
+      "key": "9",
+      "ownKeys": true,
+      "place": 90
+    }
+  ],
+  "ui": {
+    "scripts": ["ui/validation.js"],
+    "styles": ["ui/validation.css"],
+    "start": ["initValidation"]
+  },
+  "commands": {
+    "validation.settings(id, settings)": "validation:settings",
+    "validation.pick(id, testFile)": "validation:pick",
+    "validation.preview(id, token, meta)": "validation:preview",
+    "validation.importRef(id, token, meta)": "validation:import",
+    "validation.refs(id)": "validation:refs",
+    "validation.removeRef(id, refId, reason)": "validation:removeRef",
+    "validation.sample(id)": "validation:sample",
+    "validation.run(id)": "validation:run",
+    "validation.summary(id)": "validation:summary",
+    "validation.review(id, entries)": "validation:review",
+    "validation.history(id, item)": "validation:history",
+    "validation.crop(id, req)": "validation:crop",
+    "validation.google(id, req)": "validation:google",
+    "validation.exportAs(id, fmt)": "validation:export"
+  }
+}

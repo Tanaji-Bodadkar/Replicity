@@ -1,0 +1,25 @@
+{
+  "name": "Dashboard",
+  "about": "The key figures of a selection, their charts and findings, and the report.",
+  "order": 130,
+  "needs": ["exports"],
+  "uses": ["explain", "roads", "trafficmap", "hotspots", "links", "wards", "traveltimes", "video", "manual"],
+  "views": [
+    {
+      "id": "dashboard",
+      "label": "Dashboard",
+      "icon": "grid",
+      "key": "1",
+      "place": 10
+    }
+  ],
+  "ui": {
+    "scripts": ["lib/dashcharts.js", "ui/dashboard.js"],
+    "styles": ["ui/dashboard.css"],
+    "start": ["initDashboard"]
+  },
+  "commands": {
+    "dash.data(id, q)": "dash:data",
+    "dash.report(id, q, options)": "dash:report"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Spatial",
+  "about": "The study area as a map with layers: traffic, roads, land use, places, recurring congestion.",
+  "order": 50,
+  "needs": [],
+  "uses": ["explain", "places", "roads", "trafficmap", "hotspots", "exports", "wards"],
+  "views": [
+    {
+      "id": "map",
+      "label": "Spatial",
+      "icon": "map",
+      "key": "3",
+      "place": 30
+    }
+  ],
+  "ui": {
+    "scripts": ["ui/mapview.js"],
+    "styles": ["ui/spatial.css"],
+    "start": ["initMap"]
+  }
+}

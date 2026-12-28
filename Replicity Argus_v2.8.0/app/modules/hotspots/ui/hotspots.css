@@ -1,0 +1,13 @@
+/* Hotspots: styles of this module (app/modules/hotspots). What every screen shares is in app/core/css/app.css. */
+.spotm { width: min(1480px, calc(100vw - 48px)); height: min(900px, calc(100vh - 48px)); }
+.spotm .modal-b { display: flex; overflow: hidden; }
+.spotm .left { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 14px 16px; gap: 10px; }
+.spotm .imgwrap { flex: 1; min-height: 0; position: relative; background: #E9EDF2; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.spotm .imgwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.spotm .right { width: 420px; flex: none; border-left: 1px solid var(--line); overflow: auto; }
+.inbar { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.inbar i { height: 8px; border-radius: 0 3px 3px 0; background: var(--series-1); display: block; }
+.mini-heat { display: flex; gap: 1px; height: 16px; width: 110px; }
+#hsMain { container-type: inline-size; }
+.mini-heat i { flex: 1; border-radius: 1px; display: block; }
+.scroll { overflow: auto; }

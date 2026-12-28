@@ -1,0 +1,269 @@
+{
+ "type": "FeatureCollection",
+ "name": "sample_wards",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ward 1",
+    "ward_no": 1,
+    "zone": "South",
+    "population_2011": 11234
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       75.305,
+       19.855
+      ],
+      [
+       75.321667,
+       19.855
+      ],
+      [
+       75.321667,
+       19.8725
+      ],
+      [
+       75.305,
+       19.8725
+      ],
+      [
+       75.305,
+       19.855
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ward 2",
+    "ward_no": 2,
+    "zone": "South",
+    "population_2011": 12468
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       75.321667,
+       19.855
+      ],
+      [
+       75.338333,
+       19.855
+      ],
+      [
+       75.338333,
+       19.8725
+      ],
+      [
+       75.321667,
+       19.8725
+      ],
+      [
+       75.321667,
+       19.855
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ward 3",
+    "ward_no": 3,
+    "zone": "South",
+    "population_2011": 13702
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       75.338333,
+       19.855
+      ],
+      [
+       75.355,
+       19.855
+      ],
+      [
+       75.355,
+       19.8725
+      ],
+      [
+       75.338333,
+       19.8725
+      ],
+      [
+       75.338333,
+       19.855
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ward 4",
+    "ward_no": 4,
+    "zone": "North",
+    "population_2011": 14936
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       75.305,
+       19.8725
+      ],
+      [
+       75.321667,
+       19.8725
+      ],
+      [
+       75.321667,
+       19.89
+      ],
+      [
+       75.305,
+       19.89
+      ],
+      [
+       75.305,
+       19.8725
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ward 5",
+    "ward_no": 5,
+    "zone": "North",
+    "population_2011": 16170
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       75.321667,
+       19.8725
+      ],
+      [
+       75.338333,
+       19.8725
+      ],
+      [
+       75.338333,
+       19.89
+      ],
+      [
+       75.321667,
+       19.89
+      ],
+      [
+       75.321667,
+       19.8725
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ward 6",
+    "ward_no": 6,
+    "zone": "North",
+    "population_2011": 17404
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       75.338333,
+       19.8725
+      ],
+      [
+       75.355,
+       19.8725
+      ],
+      [
+       75.355,
+       19.89
+      ],
+      [
+       75.338333,
+       19.89
+      ],
+      [
+       75.338333,
+       19.8725
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ward office"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.33,
+     19.87
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Ward 7 (crossed outline)",
+    "ward_no": 7
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       75.36,
+       19.86
+      ],
+      [
+       75.37,
+       19.87
+      ],
+      [
+       75.37,
+       19.86
+      ],
+      [
+       75.36,
+       19.87
+      ],
+      [
+       75.36,
+       19.86
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

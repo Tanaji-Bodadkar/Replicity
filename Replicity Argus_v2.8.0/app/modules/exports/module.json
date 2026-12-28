@@ -1,0 +1,19 @@
+{
+  "name": "Exports",
+  "about": "Excel, CSV, GeoJSON, boundary and project archive from one common dataset.",
+  "order": 80,
+  "needs": [],
+  "uses": ["explain", "places", "roads", "spatial", "captures", "links", "traveltimes", "video"],
+  "ui": {
+    "scripts": ["ui/exportui.js", "ui/settings.js"],
+    "styles": ["ui/exports.css"],
+    "start": []
+  },
+  "commands": {
+    "exports.preview(id, filters)": "export:preview",
+    "exports.run(id, spec)": "export:run"
+  },
+  "events": {
+    "exportProgress": "export:progress"
+  }
+}

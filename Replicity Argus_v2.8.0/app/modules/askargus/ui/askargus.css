@@ -1,0 +1,41 @@
+/* Ask Argus: styles of this module (app/modules/askargus). What every screen shares is in app/core/css/app.css. */
+.chat-h { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+.chat-h .t { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.chat-h .s { color: var(--ink-2); font-size: 12px; margin-top: 2px; }
+.mode-chip { margin-left: auto; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; padding: 2px 8px; border-radius: 10px; background: var(--plane); color: var(--ink-2); text-transform: uppercase; }
+.mode-chip.ai { background: #EAF2FD; color: #1B5FB0; }
+.msgs { flex: 1; overflow: auto; padding: 14px 14px 6px; display: flex; flex-direction: column; gap: 10px; }
+.msg { max-width: 92%; border-radius: 12px; padding: 9px 12px; font-size: 13px; line-height: 1.5; }
+.msg.me { align-self: flex-end; background: var(--navy); color: #fff; border-bottom-right-radius: 4px; }
+.msg.bot { align-self: flex-start; background: var(--plane); border: 1px solid var(--line); border-bottom-left-radius: 4px; width: 92%; }
+.msg.bot p { margin: 0 0 6px; }
+.msg.bot .btn { height: auto; min-height: 28px; padding: 4px 10px; white-space: normal; text-align: left; }
+.msg.bot p:last-child { margin-bottom: 0; }
+.msg.bot ul { margin: 4px 0 6px; padding-left: 18px; }
+.msg .snap { margin-top: 8px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); cursor: pointer; position: relative; background: #E5EAF0; }
+.msg .snap canvas { display: block; width: 100%; }
+.msg .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+.msg .thumbs .th { aspect-ratio: 4/3; border-radius: 6px; background: #E5EAF0 center/cover no-repeat; border: 1px solid var(--line); cursor: pointer; position: relative; }
+.msg .thumbs .th:hover { outline: 2px solid var(--orange); outline-offset: 1px; }
+.msg .thumbs .th b { position: absolute; left: 3px; top: 3px; background: rgba(18, 38, 58, .85); color: #fff; font-size: 10px; padding: 0 5px; border-radius: 3px; }
+.msg table { border-collapse: collapse; width: 100%; margin-top: 6px; font-size: 12px; }
+.near-list { display: flex; flex-direction: column; margin-top: 6px; border-top: 1px solid var(--line); }
+.near-row { display: flex; align-items: flex-start; gap: 9px; padding: 7px 2px; border: 0; border-bottom: 1px solid var(--line-2); background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; border-radius: 4px; }
+.near-row:hover { background: var(--hover); }
+.near-row .spot-pin { width: 22px; height: 22px; flex: none; box-shadow: none; border-width: 0; margin-top: 1px; }
+.nr-main { display: flex; flex-direction: column; min-width: 0; }
+.nr-name { font-weight: 600; font-size: 12.5px; line-height: 1.35; }
+.nr-sub { font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
+.msg td, .msg th { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.msg th { color: var(--ink-2); font-weight: 600; font-size: 11px; }
+.msg .lnk { color: #1B5FB0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.msg .chat-ctx { margin: 4px -12px -9px; border-top: 1px solid var(--line); background: var(--surface); border-radius: 0 0 12px 4px; }
+.msg .chat-ctx .sect { padding: 10px 12px; }
+.msg .chat-ctx .big-name { font-size: 13.5px; }
+.msg .sect-h { margin-bottom: 6px; }
+.msg .btn.sm { height: auto; min-height: 26px; font-size: 12px; }
+.msg .faint { color: var(--ink-3); }
+.ask { display: flex; gap: 8px; padding: 10px 14px 14px; }
+.ask input { flex: 1; height: 38px; border: 1px solid var(--line); border-radius: 9px; padding: 0 12px; outline: none; }
+.ask input:focus { border-color: #9DB5CE; box-shadow: 0 0 0 3px rgba(37, 125, 224, .12); }
+.ask button { height: 38px; padding: 0 14px; border-radius: 9px; border: 0; background: var(--navy); color: #fff; font-weight: 600; display: flex; align-items: center; gap: 6px; }

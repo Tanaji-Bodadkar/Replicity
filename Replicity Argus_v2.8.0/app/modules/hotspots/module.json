@@ -1,0 +1,26 @@
+{
+  "name": "Hotspots",
+  "about": "Congested spots and corridors, how often they return, and the close-up of one spot.",
+  "order": 60,
+  "needs": [],
+  "uses": ["explain", "roads", "trafficmap", "spatial", "exports"],
+  "views": [
+    {
+      "id": "hotspots",
+      "label": "Hotspots",
+      "icon": "flame",
+      "key": "4",
+      "place": 40
+    }
+  ],
+  "ui": {
+    "scripts": ["ui/hotspots.js", "ui/spot.js"],
+    "styles": ["ui/hotspots.css"],
+    "start": ["initHotspots"]
+  },
+  "commands": {
+    "analysis.hotspots(id, q)": "analysis:hotspots",
+    "analysis.recurrence(id, q)": "analysis:recurrence",
+    "analysis.boxTimeline(id, q, box)": "analysis:boxTimeline"
+  }
+}

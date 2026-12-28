@@ -1,0 +1,46 @@
+{
+  "name": "Captures",
+  "about": "Planned and running captures, their schedule and history, and the Capture screen.",
+  "order": 70,
+  "needs": [],
+  "uses": ["explain", "places", "roads", "trafficmap", "exports", "wards", "subpaths", "traveltimes", "home"],
+  "views": [
+    {
+      "id": "capture",
+      "label": "Capture",
+      "icon": "radar",
+      "key": "7",
+      "place": 70
+    }
+  ],
+  "cli": ["argus-capture"],
+  "ui": {
+    "scripts": ["ui/capturewizard.js", "ui/captures.js", "ui/captureview.js", "ui/pill.js"],
+    "styles": ["ui/captures.css"],
+    "start": ["initCaptures", "initCapture", "initPill"]
+  },
+  "commands": {
+    "capture.start(id)": "capture:start",
+    "capture.stop()": "capture:stop",
+    "capture.now(id)": "capture:now",
+    "capture.status()": "capture:status",
+    "capture.log(id)": "capture:log",
+    "captures.list(id)": "captures:list",
+    "captures.check(id, spec)": "captures:check",
+    "captures.create(id, spec)": "captures:create",
+    "captures.update(id, job, patch)": "captures:update",
+    "captures.pause(id, job)": "captures:pause",
+    "captures.resume(id, job)": "captures:resume",
+    "captures.stop(id, job)": "captures:stop",
+    "captures.restart(id, job, patch)": "captures:restart",
+    "captures.remove(id, job)": "captures:remove",
+    "captures.sessions(id, job)": "captures:sessions",
+    "captures.rounds(id, q)": "captures:rounds",
+    "captures.log(id, job)": "captures:log",
+    "captures.defaults()": "captures:defaults"
+  },
+  "events": {
+    "capture": "capture:status",
+    "captures": "captures:changed"
+  }
+}

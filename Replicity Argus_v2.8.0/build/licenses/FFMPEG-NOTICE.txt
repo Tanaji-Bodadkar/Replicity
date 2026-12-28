@@ -1,0 +1,11 @@
+Replicity Argus runs ffmpeg as a separate program (resources\bin\ffmpeg.exe) to write MP4 time-lapse videos.
+
+Program:  ffmpeg 9.0.2, "essentials" build by Gyan Doshi (www.gyan.dev), unmodified
+Licence:  GNU General Public License, version 3 or later; the text is in COPYING.GPLv3.txt next to this file
+Source:   https://ffmpeg.org/download.html and https://www.gyan.dev/ffmpeg/builds/
+
+Whoever passes this installer on to others also passes on ffmpeg under that licence: keep this notice and the
+licence text with it, and make sure the recipients can get the source code of ffmpeg.
+
+The licences of Electron and Chromium are in LICENSE.electron.txt and LICENSES.chromium.html in the program folder.
+The licences of the JavaScript libraries are in resources\app\node_modules.
