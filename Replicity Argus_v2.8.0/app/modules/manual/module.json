@@ -1,0 +1,24 @@
+{
+  "name": "Manual and methods",
+  "about": "User guide, methods, references and glossary, on screen and as a file.",
+  "order": 200,
+  "needs": ["explain"],
+  "uses": ["home"],
+  "views": [
+    {
+      "id": "methods",
+      "label": "Methods",
+      "icon": "edu",
+      "title": "How Argus calculates results: methods, references and glossary",
+      "place": 120
+    }
+  ],
+  "ui": {
+    "scripts": ["lib/manualtext.js", "lib/manualdiagrams.js", "lib/manualdoc.js", "ui/methods.js", "ui/manual.js"],
+    "styles": ["ui/manual.css"],
+    "start": ["initMethods"]
+  },
+  "commands": {
+    "docs.export(format)": "docs:export"
+  }
+}

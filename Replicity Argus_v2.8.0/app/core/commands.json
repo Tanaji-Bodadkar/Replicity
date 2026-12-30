@@ -1,0 +1,39 @@
+{
+  "about": "Commands of the core for the window: \"group.name(parameters)\" of window.argus and the channel that answers. Those of a module are in its module.json.",
+  "commands": {
+    "info()": "app:info",
+    "setSettings(patch)": "settings:set",
+    "pickFolder()": "dialog:folder",
+    "pickFile(opts)": "dialog:file",
+    "openPath(file)": "shell:open",
+    "showItem(file)": "shell:showItem",
+    "openExternal(url)": "shell:external",
+    "openLogs()": "log:open",
+    "projects.list()": "projects:list",
+    "projects.create(spec)": "projects:create",
+    "projects.update(id, patch)": "projects:update",
+    "projects.get(id)": "projects:get",
+    "projects.dir(id)": "projects:dir",
+    "projects.summaries()": "projects:summaries",
+    "projects.thumb(id)": "projects:thumb",
+    "projects.opened(id)": "projects:opened",
+    "projects.rename(id, name)": "projects:rename",
+    "projects.remove(id)": "projects:delete",
+    "projects.back(ids)": "projects:back",
+    "projects.addFolder(folder)": "projects:addFolder",
+    "projects.forget(id)": "projects:forget",
+    "projects.importArchive(file)": "projects:importArchive",
+    "frames.list(id)": "frames:list",
+    "frames.days(id)": "frames:days",
+    "frames.get(id, date, hhmm)": "frame:get",
+    "frames.sections(id, date, hhmm)": "frame:sections",
+    "exportFile(name, data, filters)": "file:save",
+    "parts()": "app:parts",
+    "partFault(id, where, message)": "app:partFault"
+  },
+  "events": {
+    "task": "task:progress",
+    "frames": "frames:changed",
+    "notice": "app:notice"
+  }
+}

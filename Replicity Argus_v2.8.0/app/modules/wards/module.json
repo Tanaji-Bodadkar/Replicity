@@ -1,0 +1,28 @@
+{
+  "name": "Wards",
+  "about": "Ward boundaries and the statistics per ward.",
+  "order": 100,
+  "needs": [],
+  "uses": ["explain", "spatial", "captures", "links", "validation"],
+  "views": [
+    {
+      "id": "wards",
+      "label": "Wards",
+      "icon": "polygon",
+      "key": "5",
+      "place": 50
+    }
+  ],
+  "ui": {
+    "scripts": ["ui/wards.js", "ui/wardreview.js", "ui/wardsview.js"],
+    "styles": ["ui/wards.css"],
+    "start": ["initWards"]
+  },
+  "commands": {
+    "wards.get(id)": "wards:get",
+    "wards.summary(id)": "wards:summary",
+    "wards.history(id)": "wards:history",
+    "wards.save(id, cands, source, opts)": "wards:save",
+    "wards.fromParts(id)": "wards:fromParts"
+  }
+}

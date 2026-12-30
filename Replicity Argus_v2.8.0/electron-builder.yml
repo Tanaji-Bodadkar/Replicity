@@ -1,0 +1,40 @@
+# Windows installer of Replicity Argus. Build with: npm run dist:win (result in dist/).
+appId: com.replicity.argus
+productName: Replicity Argus
+copyright: Replicity
+directories:
+  app: app
+  output: dist
+  buildResources: build
+# The app reads its own files (manual, map worker, fonts) from disk.
+asar: false
+npmRebuild: false
+electronVersion: 33.4.11
+win:
+  # ffmpeg writes the MP4 time-lapse; the app looks for it in resources/bin.
+  extraResources:
+    - from: build/bin/win/ffmpeg.exe
+      to: bin/ffmpeg.exe
+    - from: build/licenses
+      to: licenses
+  icon: app/assets/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+  # Not signed: no code-signing certificate is available.
+  signAndEditExecutable: true
+nsis:
+  artifactName: Replicity-Argus-Setup-${version}-${arch}.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  # With the version: shortcuts of older copies stay as they are and cannot be confused with this one.
+  shortcutName: Replicity Argus 2.8
+  uninstallDisplayName: Replicity Argus ${version}
+  # Projects and settings stay when the app is removed.
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+publish: null

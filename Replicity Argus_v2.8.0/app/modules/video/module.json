@@ -1,0 +1,18 @@
+{
+  "name": "Video",
+  "about": "Time-lapse films (MP4) of the snapshots.",
+  "order": 170,
+  "needs": [],
+  "uses": ["trafficmap"],
+  "ui": {
+    "scripts": ["ui/video.js", "ui/settings.js"],
+    "styles": ["ui/video.css"],
+    "start": []
+  },
+  "commands": {
+    "video.info()": "video:info",
+    "video.begin(options)": "video:begin",
+    "video.frame(token, jpeg)": "video:frame",
+    "video.end(token, cancel)": "video:end"
+  }
+}

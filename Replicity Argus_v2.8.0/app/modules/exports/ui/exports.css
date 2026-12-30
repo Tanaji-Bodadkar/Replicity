@@ -1,0 +1,26 @@
+/* Exports: styles of this module (app/modules/exports). What every screen shares is in app/core/css/app.css. */
+/* export dialog */
+.exportm { width: min(1020px, calc(100vw - 48px)); height: min(760px, calc(100vh - 48px)); }
+.exportm .modal-b { display: flex; overflow: hidden; }
+.ex-nav { width: 250px; flex: none; border-right: 1px solid var(--line); padding: 10px 8px; overflow: auto; display: flex; flex-direction: column; gap: 4px; background: var(--plane); }
+.ex-f { display: flex; gap: 10px; align-items: flex-start; text-align: left; border: 1px solid transparent; background: transparent; border-radius: 9px; padding: 9px 10px; color: var(--ink-2); }
+.ex-f svg.i { color: var(--ink-3); margin-top: 1px; }
+.ex-f b { display: block; color: var(--ink); font-size: 12.5px; font-weight: 600; }
+.ex-f small { display: block; font-size: 11px; line-height: 1.35; margin-top: 2px; }
+.ex-f:hover { background: var(--surface); }
+.ex-f.on { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow-1); }
+.ex-f.on svg.i { color: var(--orange); }
+.ex-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ex-right { flex: 1; overflow: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 14px; }
+.ex-filters, .ex-opts { display: flex; flex-direction: column; gap: 10px; }
+.ex-filters .sect-h, .ex-opts .sect-h { margin: 0; }
+.ex-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.ex-mini { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.ex-minitools { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--line); background: var(--plane); }
+.ex-minimap { height: 250px; position: relative; }
+.ex-preview { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 9px; background: var(--plane); border: 1px solid var(--line); }
+.ex-count { font-size: 13px; }
+.ex-prog { padding: 10px 18px 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+@media (max-height: 760px) {
+  .exportm { height: calc(100vh - 24px); }
+}

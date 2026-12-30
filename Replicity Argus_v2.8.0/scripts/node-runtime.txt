@@ -1,0 +1,7 @@
+# Private copy of Node.js that setup.sh / setup.ps1 download into .runtime/ (nothing is installed system-wide).
+# Checksums are from https://nodejs.org/dist/v22.24.0/SHASUMS256.txt
+version 22.24.0
+linux-x64 041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463
+linux-arm64 c43161714546e5d65752727747aa2cec49248b03429bc26d406a8c1b097cee85
+win-x64 4263b6f719b291ceec663d4416100e745429f3981e76eb97d362409e635e3366
+win-arm64 05f458a6f16a9f035b1ee8e007416892b081fc3e3ce89f8f60feba99a8efae61

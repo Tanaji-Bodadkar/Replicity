@@ -1,0 +1,15 @@
+{
+  "name": "Ask Argus",
+  "about": "Questions about the project in plain words, answered from its figures.",
+  "order": 190,
+  "needs": [],
+  "uses": ["explain", "roads", "trafficmap", "spatial", "hotspots", "captures", "subpaths", "traveltimes"],
+  "ui": {
+    "scripts": ["lib/models.js", "ui/chat.js", "ui/settings.js"],
+    "styles": ["ui/askargus.css"],
+    "start": ["initChat"]
+  },
+  "commands": {
+    "ai.ask(payload)": "ai:ask"
+  }
+}

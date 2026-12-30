@@ -1,0 +1,21 @@
+# Installed components and built files: setup and the scripts make them again.
+node_modules/
+.runtime/
+dist/
+
+# Keys and local files. They must never get into a repository.
+argus.env
+.env
+*.log
+
+# Data of real studies, and the folder of the collector script (it can hold an access token).
+lucknow/
+Mapbox_Script/
+tomtom Screenshots/
+
+# Of the operating system and of editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

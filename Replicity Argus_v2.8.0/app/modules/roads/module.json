@@ -1,0 +1,26 @@
+{
+  "name": "Road network",
+  "about": "Roads, junctions, land use and land cover of the study area from OpenStreetMap and WorldCover, and matching snapshots to roads.",
+  "order": 30,
+  "needs": [],
+  "uses": ["explain", "captures", "home"],
+  "cli": ["fetch-context"],
+  "ui": {
+    "scripts": ["ui/context.js", "ui/status.js", "ui/settings.js"],
+    "styles": ["ui/roads.css"],
+    "start": ["initStatus"]
+  },
+  "commands": {
+    "context.status(id)": "context:status",
+    "context.fetch(id, parts)": "context:fetch",
+    "context.layers(id)": "context:layers",
+    "context.profile(id, lat, lon, radius, options)": "context:profile",
+    "context.job(id)": "context:job",
+    "context.ensure(id, reason)": "context:ensure",
+    "context.cancel(id)": "context:cancel"
+  },
+  "events": {
+    "context": "context:progress",
+    "contextJob": "context:job"
+  }
+}

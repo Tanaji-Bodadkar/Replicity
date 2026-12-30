@@ -1,0 +1,40 @@
+{
+  "name": "replicity-argus-workspace",
+  "private": true,
+  "version": "2.8.0",
+  "description": "Build, test and packaging workspace for Replicity | Argus (the application itself lives in app/).",
+  "author": "Replicity",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "node scripts/install-app-deps.js",
+    "setup": "node scripts/setup.js",
+    "start": "node scripts/run-electron.js app",
+    "start:debug": "node scripts/run-electron.js app --enable-logging --inspect=9229",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "node scripts/test.js",
+    "test:module": "node scripts/test.js",
+    "test:integration": "node scripts/run-electron.js test/integration/main.js",
+    "test:e2e": "node test/e2e/run-e2e.js && node test/e2e/run-e2e-subpaths.js && node test/e2e/run-e2e-first-steps.js && node test/e2e/run-e2e-capture.js && node test/e2e/run-e2e-traveltimes.js && node test/e2e/run-e2e-days.js && node test/e2e/run-e2e-folders.js && node test/e2e/run-e2e-explain.js && node test/e2e/run-e2e-maps.js && node test/e2e/run-e2e-modules.js",
+    "test:maps": "node test/e2e/run-e2e-maps.js",
+    "test:modules": "node test/e2e/run-e2e-modules.js",
+    "docs:metrics": "node scripts/gen-metric-docs.js",
+    "samples": "node scripts/run-electron.js test/integration/main.js --samples",
+    "pack": "electron-builder --dir",
+    "dist:linux": "electron-builder --linux AppImage deb",
+    "dist:appimage": "electron-builder --linux AppImage",
+    "dist:deb": "electron-builder --linux deb",
+    "dist:win": "electron-builder --win nsis --x64",
+    "check": "node scripts/check-source.js --full && node scripts/check-modules.js",
+    "check:modules": "node scripts/check-modules.js",
+    "package": "node scripts/make-zip.js"
+  },
+  "dependencies": {
+    "electron": "33.4.11"
+  },
+  "devDependencies": {
+    "electron-builder": "26.18.0"
+  }
+}

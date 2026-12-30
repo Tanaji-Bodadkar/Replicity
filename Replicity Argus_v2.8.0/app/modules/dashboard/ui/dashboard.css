@@ -1,0 +1,20 @@
+/* Dashboard: styles of this module (app/modules/dashboard). What every screen shares is in app/core/css/app.css. */
+#dbCmpBtn.on { background: var(--orange-wash); border-color: #F3C98E; color: #8A4B00; }
+.db-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin: 0 5px 0 2px; vertical-align: -1px; }
+.db-sw.a { background: var(--series-1); }
+.db-sw.b { background: var(--series-2); }
+.db-kpi .d.better { color: #0B6B3A; }
+.db-kpi .d.worse { color: #B3261E; }
+.db-kpi .d.better::before { content: '▼ lower · '; }
+.db-kpi .d.worse::before { content: '▲ higher · '; }
+.dtype { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; border-radius: 4px; padding: 1px 6px; border: 1px solid; cursor: help; white-space: nowrap; }
+.dtype.Observed { color: #1A5DAB; border-color: #B9D3F2; background: #EEF5FD; }
+.dtype.Derived { color: #5B4A00; border-color: #EBD9A0; background: #FBF6E6; }
+.dtype.Estimated { color: #7A3E12; border-color: #F0C9A8; background: #FDF1E7; }
+.dtype.Simulated { color: #8C1C1C; border-color: #F5C2BC; background: #FDECEA; }
+.db-types .dtype { flex: none; width: 82px; text-align: center; }
+/* Dashboard validation card */
+.db-vgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 16px; }
+.db-vlab { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+@media (max-width: 1180px) { .db-vgrid { grid-template-columns: 1fr; } }
+.db-tt:empty { display: none; }

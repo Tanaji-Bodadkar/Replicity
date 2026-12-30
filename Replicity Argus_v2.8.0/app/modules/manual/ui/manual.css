@@ -1,0 +1,51 @@
+/* Manual and methods: styles of this module (app/modules/manual). What every screen shares is in app/core/css/app.css. */
+.muted { color: var(--ink-2); }
+/* manual */
+.manual { width: min(1120px, calc(100vw - 48px)); height: min(860px, calc(100vh - 48px)); }
+.manual .modal-b { display: flex; }
+.manual nav { width: 280px; border-right: 1px solid var(--line); padding: 12px 8px; flex: none; overflow: hidden auto; }
+.manual nav button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 7px 10px; border-radius: 7px; color: var(--ink-2); cursor: pointer; font: inherit; font-weight: 500; }
+.manual nav button.on, .manual nav button:hover { background: var(--hover); color: var(--ink); }
+.manual nav .secs { margin: 0 0 6px 14px; border-left: 1px solid var(--line); padding-left: 4px; }
+.manual nav .secs button { font-weight: 400; font-size: 12.5px; padding: 4px 9px; }
+.manual article { flex: 1; min-width: 0; overflow: auto; padding: 20px 30px 60px; line-height: 1.6; font-size: 13.5px; user-select: text; }
+.manual article h2 { font-size: 17px; margin: 30px 0 8px; padding-top: 14px; border-top: 1px solid var(--line-2); color: var(--navy); scroll-margin-top: 4px; }
+.manual article h1 + div > h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+.manual article h3 { font-size: 14px; margin: 18px 0 6px; }
+.manual article table { border-collapse: collapse; margin: 8px 0 14px; }
+.manual article td, .manual article th { border: 1px solid var(--line); padding: 5px 9px; text-align: left; font-size: 12.5px; }
+.manual article mark { background: var(--orange-wash); color: inherit; border-bottom: 2px solid var(--orange); }
+.mn-hit { display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 10px 14px; margin-bottom: 8px; cursor: pointer; font: inherit; color: var(--ink); }
+.mn-hit:hover { border-color: var(--orange); }
+.mn-hit .w { font-size: 11.5px; color: var(--ink-3); }
+.mn-hit .x { font-size: 12.5px; color: var(--ink-2); margin-top: 2px; }
+.mn-next { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
+.doc-more, .doc-entry { border: 1px solid var(--line); border-radius: var(--radius-s); margin: 0 0 10px; background: var(--surface); scroll-margin-top: 8px; }
+.doc-more > summary, .doc-entry > summary { cursor: pointer; padding: 9px 13px; }
+.doc-more > summary { font-weight: 600; }
+.doc-more > div, .doc-entry > .doc-metric { margin: 0; padding: 4px 14px 12px; border: 0; border-top: 1px solid var(--line-2); border-radius: 0; }
+.doc-entry { margin-bottom: 6px; }
+.doc-entry .doc-unit { font-size: 11.5px; color: var(--ink-3); margin-left: 8px; }
+.doc-entry .doc-def { display: block; font-size: 12.5px; color: var(--ink-2); margin-left: 15px; }
+.doc-fig { margin: 12px 0 18px; }
+.doc-fig img { display: block; max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius-s); }
+.doc-dia svg { display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-s); padding: 8px; }
+.doc-fig figcaption { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
+.doc-see { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 14px; font-size: 12.5px; color: var(--ink-2); }
+.doc-chip { font: inherit; font-size: 12px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.doc-chip:hover { border-color: var(--orange); color: var(--ink); }
+@media (max-width: 760px) { .manual .modal-b { flex-direction: column; } .manual nav { width: auto; max-height: 34%; border-right: 0; border-bottom: 1px solid var(--line); } }
+.stages { display: flex; gap: 4px; flex-wrap: wrap; }
+.doc-search { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 7px 10px; margin-bottom: 16px; position: sticky; top: 0; z-index: 2; }
+.doc-search input { border: none; outline: none; flex: 1; font-size: 13.5px; background: transparent; color: var(--ink); }
+.doc-toc { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.doc-toc a { font-size: 12px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; cursor: pointer; text-decoration: none; }
+.doc-toc a:hover { border-color: var(--orange); color: var(--orange); }
+.doc-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: 0 0 10px; }
+.doc-table th, .doc-table td { border: 1px solid var(--line); padding: 6px 9px; text-align: left; vertical-align: top; }
+.doc-table th { background: var(--plane); font-weight: 600; }
+.doc-code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: var(--plane); border: 1px solid var(--line-2); border-radius: var(--radius-s); padding: 7px 9px; white-space: pre-wrap; display: block; margin: 0 0 10px; }
+.doc-metric { border: 1px solid var(--line); border-radius: var(--radius-s); padding: 12px 14px; margin: 0 0 12px; scroll-margin-top: 60px; }
+.doc-metric > h3 { margin-top: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.doc-mc-id { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--ink-3); }
+.doc-hits { font-size: 12px; color: var(--ink-3); margin-bottom: 12px; }

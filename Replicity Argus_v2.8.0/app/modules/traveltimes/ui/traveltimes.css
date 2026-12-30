@@ -1,0 +1,64 @@
+/* Travel times: styles of this module (app/modules/traveltimes). What every screen shares is in app/core/css/app.css. */
+.grid3 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.uyr-item.when .dot { background: var(--series-2); }
+.cw-tokrow { display: flex; gap: 8px; align-items: center; }
+.cw-tokrow .input { flex: 1; min-width: 0; }
+.cw-token { display: flex; flex-direction: column; gap: 8px; }
+#ttCmp.on { background: var(--orange-wash); border-color: #F3C98E; color: #8A4B00; }
+.tt-pick { position: fixed; z-index: 120; width: 320px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-s); box-shadow: var(--shadow-2); padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.tt-pl { max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.tt-pl .chk { padding: 4px; border-radius: 5px; align-items: flex-start; }
+.tt-pl .chk:hover { background: var(--hover); }
+.tt-pf { display: flex; justify-content: flex-end; }
+.tt-map { display: grid; grid-template-columns: minmax(0, 1fr) 350px; height: 480px; border: 1px solid var(--line-2); border-radius: 7px; overflow: hidden; }
+.tt-mapbox { position: relative; min-width: 0; }
+.tt-lmap { position: absolute; inset: 0; }
+.tt-mapbox .tt-dash { background: repeating-linear-gradient(90deg, var(--ink-3) 0 4px, #fff 4px 7px); }
+.tt-side { overflow-y: auto; border-left: 1px solid var(--line); background: var(--surface); }
+.tt-side-h { display: flex; gap: 6px; align-items: baseline; padding: 10px 14px 6px; font-size: 12.5px; }
+.tt-li { display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 14px; border: 0; border-top: 1px solid var(--line-2); background: none; font: inherit; font-size: 12.5px; text-align: left; color: var(--ink); cursor: pointer; }
+.tt-li:hover, .tt-li:focus-visible { background: var(--hover); }
+.tt-li i, .tt-dl i { flex: none; width: 10px; height: 10px; border-radius: 2px; }
+.tt-li span { flex: 1; min-width: 0; }
+.tt-li b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tt-det { padding: 12px 14px 16px; font-size: 12.5px; }
+.tt-det-h { display: flex; gap: 8px; align-items: flex-start; }
+.tt-det-h > div { flex: 1; min-width: 0; }
+.tt-det-h b { display: block; font-size: 13.5px; }
+.tt-det-h span { color: var(--ink-3); font-size: 11.5px; }
+.tt-key { flex: none; width: 12px; height: 12px; border-radius: 3px; margin-top: 3px; }
+.tt-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.tt-tabs i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; }
+.tt-sec { margin-top: 14px; font-size: 12.5px; }
+.tt-sec h4 { margin: 0 0 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+.tt-sec > div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px solid var(--line-2); }
+.tt-sec > div > span { color: var(--ink-2); }
+.tt-sec > div > b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tt-acts { gap: 6px; margin-top: 14px; flex-wrap: wrap; }
+.tt-roads { margin-top: 8px; font-size: 12px; }
+.tt-lk { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.tt-lg { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.tt-nochart { padding: 14px 0; }
+.tt-tbl { max-height: 460px; }
+.tt-tbl tr.on td { background: var(--orange-wash); }
+.tt-tbl td input { margin: 0; vertical-align: -2px; }
+.tt-sort { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
+.tt-dl { display: inline-flex; align-items: center; gap: 6px; }
+.tt-trip { display: inline-flex; align-items: center; padding-left: 12px; color: var(--ink-2); }
+.tt-bad { color: #B3261E; }
+.tt-rb { gap: 8px; margin-bottom: 8px; }
+.tt-empty { display: flex; gap: 14px; padding: 22px 24px; max-width: 720px; }
+.tt-empty > svg { flex: none; color: var(--ink-3); margin-top: 2px; }
+.tt-empty h3 { margin: 0 0 6px; font-size: 15px; }
+.tt-empty p { margin: 0 0 12px; line-height: 1.5; }
+.tt-empty .row { gap: 8px; margin-bottom: 12px; }
+.db-types.tt-types .ex-level { flex: none; width: 104px; text-align: center; }
+.tt-mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px 18px; }
+.tt-mini > div { display: flex; flex-direction: column; font-size: 12px; color: var(--ink-2); }
+.tt-mini b { font-size: 18px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+.modal.tt-recm, .modal.tt-impm { width: min(640px, 94vw); }
+.tt-recm .modal-b, .tt-impm .modal-b { padding: 4px 18px 16px; }
+.tt-recb pre { font-size: 11px; background: var(--plane); padding: 10px; border-radius: 6px; overflow: auto; max-height: 240px; }
+.tt-recb details { margin-top: 14px; font-size: 12.5px; }
+.tt-imp { display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 1180px) { .tt-map { grid-template-columns: 1fr; grid-template-rows: 340px auto; height: auto; } .tt-side { border-left: 0; border-top: 1px solid var(--line); max-height: 420px; } }
