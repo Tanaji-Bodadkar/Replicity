@@ -38,14 +38,13 @@
     v.append(el('div.vhead', el('h1', 'Dashboard'), el('span#dbSub.sub', ''), el('div.spacer'),
       el('span#dbAt.faint.db-at', ''),
       el('button#dbCmpBtn.btn', { title: 'Compare the selection with another period', onclick: e => compareMenu(e.currentTarget) }, icon('chart', 's16'), 'Compare', icon('down', 's14')),
-      el('button#dbExpBtn.btn', { title: 'Export the dashboard for this selection', onclick: e => exportMenu(e.currentTarget) }, icon('download', 's16'), 'Export', icon('down', 's14')),
       el('button.btn.ghost.icon', { title: 'Refresh now (the dashboard also refreshes after each new snapshot)', onclick: () => D.load(true) }, icon('refresh'))));
     v.append(el('div#dbFilters'), el('div#dbNotes.db-notes'));
     v.append(el('div.db-scroll', el('div#dbBody.db-body')));
     A.bus.on('view', vw => { hideTip(); if (vw === 'dashboard') D.load(); });
     A.bus.on('figures', () => { if (S.view === 'dashboard') D.load(); });
     // A comparison period belongs to one project; the reload itself comes with the event "figures".
-    A.bus.on('project', () => { D.cmpQ = null; D.cmp = null; D.data = null; D.key = null; D.travel = false; D.tables.clear(); });
+    A.bus.on('project', () => { D.cmpQ = null; D.cmp = null; D.data = null; D.key = null; D.tables.clear(); });
     D.offPrep = argus.on.linksPrepare(u => { if (S.view === 'dashboard' && S.project && u.projectId === S.project.id) renderNotes(); });
     let rt = null;
     new ResizeObserver(() => {
@@ -135,7 +134,7 @@
     $('#dbAt').textContent = D.at ? `Updated ${fmt.hm24(D.at)}` : '';
     $('#dbCmpBtn').classList.toggle('on', !!D.cmpQ);
     renderNotes();
-    const travel = () => { const box = el('div.db-tt'); body.append(box); D.travel = false; A.travelTimesCard(box, A.filter.apiQ()).then(v => { if (box.isConnected) D.travel = !!v; }).catch(e => toast(`Travel times: ${e.message}`, 'err')); };
+    const travel = () => { const box = el('div.db-tt'); body.append(box); A.travelTimesCard(box, A.filter.apiQ()).catch(e => toast(`Travel times: ${e.message}`, 'err')); };
     if (!d.frames.length) {
       travel();   // travel times do not need snapshots
       if (!(S.frames || []).length) body.append(A.readiness(el('div.ready-mid')));
@@ -391,23 +390,23 @@
   }
 
   // ---------------- exports ----------------
-  function exportMenu(anchor) {
-    const d = D.data;
-    const has = !!(d && d.frames.length), any = has || !!D.travel;   // travel times do not need snapshots
-    const q = A.filter.apiQ();
+  A.exports.section({ place: 10, icon: 'grid', title: 'Dashboard', view: 'dashboard', items: exportItems });
+  async function exportItems(anchor) {
+    const q = A.filter.apiQ(), hm = v => v.replace(':', '');
+    // The snapshots of the selection, by the rule of selectFrames (modules/exports/lib/dataset.js): the Dashboard may not be loaded.
+    const frames = S.frames.filter(f => !f.excluded && (!q.dateFrom || f.date >= q.dateFrom) && (!q.dateTo || f.date <= q.dateTo) && (!q.from || f.hhmm >= hm(q.from)) && (!q.to || f.hhmm <= hm(q.to)) &&
+      (!q.dows.length || q.dows.includes(new Date(f.date + 'T12:00:00Z').getUTCDay())));
+    const has = frames.length > 0, any = has || (await argus.travelTimes.stats(S.project.id).catch(() => ({}))).readings > 0;   // travel times do not need snapshots
     const report = kind => A.busy(anchor, async () => {
       const r = await argus.dash.report(S.project.id, q, { format: kind, compare: D.cmpQ ? Object.assign({}, q, { dateFrom: D.cmpQ.dateFrom, dateTo: D.cmpQ.dateTo }) : null, labels: { a: A.filter.describeQ(), b: D.cmpQ ? bLabel() : '' } });
       if (r) toast(`Report saved: ${r.target}`, 'ok', { actions: [{ label: 'Open', onClick: () => argus.openPath(r.target) }, { label: 'Show in folder', onClick: () => argus.showItem(r.target) }] });
     }, kind === 'pdf' ? 'Writing the PDF…' : 'Writing the report…');
-    A.menu(anchor, [
+    return [
       { label: 'Report (PDF)', icon: 'file', sub: 'Key figures, charts, tables, methodology and limitations for this selection', disabled: !any, onClick: () => report('pdf') },
       { label: 'Report (HTML)', icon: 'globe', sub: 'The same report as one web page with chart tooltips; opens in any browser', disabled: !any, onClick: () => report('html') },
       '-',
       { label: 'Analysis workbook (Excel)', icon: 'table', sub: 'Every table for this selection: snapshots, corridors, hotspots, wards, links', disabled: !has, onClick: () => A.busy(anchor, () => A.runExport({ format: 'xlsx', filters: { dateFrom: q.dateFrom, dateTo: q.dateTo, timeFrom: q.from, timeTo: q.to, dows: q.dows, classes: q.classes, minSeverity: 2 }, options: { charts: true } }), 'Exporting…') },
-      { label: 'Time-lapse video (MP4)', icon: 'video', sub: has ? `The ${d.frames.length} snapshot${d.frames.length === 1 ? '' : 's'} of this selection` : 'No snapshots in this selection', disabled: !has, onClick: () => {
-        const keys = new Set(d.frames.map(f => f.date + f.hhmm));
-        A.exportVideo({ frames: S.frames.filter(f => keys.has(f.date + f.hhmm)) });
-      } },
-    ]);
+      { label: 'Time-lapse video (MP4)', icon: 'video', sub: has ? `The ${frames.length} snapshot${frames.length === 1 ? '' : 's'} of this selection` : 'No snapshots in this selection', disabled: !has, onClick: () => A.exportVideo({ frames }) },
+    ];
   }
 })();

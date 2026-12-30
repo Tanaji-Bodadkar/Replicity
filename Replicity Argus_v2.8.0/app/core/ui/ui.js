@@ -239,7 +239,7 @@ window.A = window.A || {};
     const mr = m.getBoundingClientRect();
     m.style.left = Math.min(r.left, innerWidth - mr.width - 8) + 'px';
     m.style.top = (r.bottom + 6 + mr.height > innerHeight ? r.top - mr.height - 6 : r.bottom + 6) + 'px';
-    setTimeout(() => document.addEventListener('mousedown', outside), 0);
+    setTimeout(() => { if (m.isConnected) document.addEventListener('mousedown', outside, true); }, 0);   // closed at once: no listener stays behind; capture: map controls stop the event
     function outside(e) { if (!m.contains(e.target)) closeMenus(); }
     const keys = e => {
       const its = [...m.querySelectorAll('.mi:not(.disabled)')];
@@ -248,7 +248,7 @@ window.A = window.A || {};
       else if ((e.key === 'Enter' || e.key === ' ') && i >= 0) { e.preventDefault(); e.stopPropagation(); its[i].click(); }
     };
     document.addEventListener('keydown', keys, true);
-    m._off = () => { document.removeEventListener('mousedown', outside); document.removeEventListener('keydown', keys, true); };
+    m._off = () => { document.removeEventListener('mousedown', outside, true); document.removeEventListener('keydown', keys, true); };
     return m;
   }
   function closeMenus() { $$('.menu').forEach(m => { m._off && m._off(); m.remove(); }); }

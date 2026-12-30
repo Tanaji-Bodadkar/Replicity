@@ -154,19 +154,21 @@
   }
 
   // ---------------- header and list ----------------
-  function header(panel) {
-    const exportBtn = el('button.btn.sm', { onclick: e => A.menu(e.currentTarget, [
+  A.exports.section({
+    place: 62, icon: 'road', title: 'Subpaths', view: 'links',
+    items: () => [
       { label: 'Results by snapshot (CSV)', icon: 'table', sub: 'One row per subpath and snapshot: lengths by colour class, congested share, index', onClick: () => doExport('series-csv') },
       { label: 'Summary by subpath (CSV)', icon: 'table', sub: 'Route check, frequency, mean shares, peak hour', onClick: () => doExport('summary-csv') },
       { label: 'Routes with summary (GeoJSON)', icon: 'road', sub: 'For QGIS or ArcGIS', onClick: () => doExport('geojson') },
       { label: 'Import template (CSV)', icon: 'file', sub: 'The columns Argus reads', onClick: () => doExport('template-csv') },
-    ]) }, icon('download', 's14'), 'Export', icon('down', 's12'));
+    ],
+  });
+  function header(panel) {
     panel.append(el('div.sect',
       el('div.row', { style: { gap: '8px', alignItems: 'center', flexWrap: 'wrap' } },
         el('button.btn.ghost.sm', { onclick: exit }, icon('prev', 's14'), 'All links'), el('div.spacer'),
         el('button.btn.sm', { title: 'Import subpaths from an Excel workbook or CSV with start and end coordinates', onclick: e => A.busy(e.currentTarget, importFlow) }, icon('upload', 's14'), 'Import…'),
         el('button.btn.sm', { title: 'Type in a subpath or pick its start and end on the map', onclick: () => openForm(null) }, icon('plus', 's14'), 'Add'),
-        exportBtn,
         el('button.btn.ghost.icon.sm', { title: 'Routing settings', onclick: settingsDialog }, icon('sliders', 's14'))),
       el('div.big-name', { style: { marginTop: '8px' } }, 'Subpaths', el('span.faint', { style: { fontWeight: 400, fontSize: '12.5px' } }, `  ${A.filter.describeQ()}`))));
   }

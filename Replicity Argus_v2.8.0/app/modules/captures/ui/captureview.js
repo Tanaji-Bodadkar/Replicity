@@ -12,7 +12,6 @@
   A.initCapture = function () {
     const v = $('#view-capture');
     v.append(el('div.vhead', el('h1', 'Capture'), el('span#capSub.sub', ''), el('div.spacer'),
-      el('button.btn', { title: 'Export data, boundary, video or the whole project', onclick: e => A.exportMenu(e.currentTarget) }, icon('download', 's16'), 'Export', icon('down', 's14')),
       el('button.btn', { title: 'Name, description, place and time zone', onclick: () => S.project && A.projectDetails() }, icon('edit', 's16'), 'Project details'), el('button.btn', { onclick: () => A.newProject() }, icon('plus', 's16'), 'New project')));
     const side = el('div#capSide.cap-side');
     const toolbar = el('div#aoiTools.aoi-tools');
@@ -61,8 +60,7 @@
     tb.append(
       el('div.atb-group', b('aoiRect', 'rect', 'Rectangle', 'Draw a rectangle: press and drag on the map', () => drawMode('rect')),
         b('aoiPoly', 'polygon', 'Polygon', 'Draw a polygon: click each corner; Enter or double-click to finish', () => drawMode('poly'))),
-      el('div.atb-group', b('aoiImport', 'upload', 'Import', 'Import a GeoJSON, KML or KMZ boundary', importBoundary),
-        b('aoiExport', 'download', 'Export', 'Save the study boundary as GeoJSON, KML, CSV or WKT', e => boundaryMenu(e.currentTarget))),
+      el('div.atb-group', b('aoiImport', 'upload', 'Import', 'Import a GeoJSON, KML or KMZ boundary', importBoundary)),
       el('div.atb-group', b('aoiUndo', 'undo', 'Undo', 'Undo the last change (Ctrl+Z)', () => { if (!editor.undo()) toast('Nothing to undo', 'info'); }),
         b('aoiReset', 'refresh', 'Reset', 'Back to the saved study area', resetArea),
         b('aoiClear', 'trash', 'Clear', 'Remove the boundary and draw a new one', () => { editor.clear(); }),
@@ -430,6 +428,7 @@
   function stopLog() { clearInterval(logTimer); logTimer = null; }
 
   // ---------- boundary import / export ----------
+  A.exports.section({ place: 70, icon: 'radar', title: 'Capture', view: 'capture', items: boundaryItems });
   async function importBoundary() {
     if (!S.project) { toast('Create a project first.', 'err'); return; }
     let r;
@@ -483,15 +482,15 @@
     m.el.querySelector('.wim-review').append(review.el);
     setTimeout(() => review.fit(), 50);
   }
-  function boundaryMenu(anchor) {
-    if (!S.project || !S.project.studyArea) { toast('Confirm the study area first, then export it.', 'err'); return; }
+  function boundaryItems() {
+    if (!S.project.studyArea) return [{ label: 'No study boundary yet', sub: 'Confirm the study area on Capture first', disabled: true }];
     const run = fmt2 => A.runExport({ format: 'boundary', options: { boundaryFormat: fmt2 } });
-    A.menu(anchor, [
-      { label: 'GeoJSON (.geojson)', sub: 'QGIS, ArcGIS, web maps', icon: 'file', onClick: () => run('geojson') },
-      { label: 'KML (.kml)', sub: 'Google Earth', icon: 'globe', onClick: () => run('kml') },
-      { label: 'Corner list (.csv)', sub: 'latitude, longitude per corner', icon: 'table', onClick: () => run('csv') },
-      { label: 'WKT (.txt)', sub: 'Well-known text for databases', icon: 'file', onClick: () => run('wkt') },
-    ]);
+    return [
+      { label: 'Study boundary as GeoJSON', sub: 'QGIS, ArcGIS, web maps', icon: 'file', onClick: () => run('geojson') },
+      { label: 'Study boundary as KML', sub: 'Google Earth', icon: 'globe', onClick: () => run('kml') },
+      { label: 'Study boundary as corner list (CSV)', sub: 'latitude, longitude per corner', icon: 'table', onClick: () => run('csv') },
+      { label: 'Study boundary as WKT', sub: 'Well-known text for databases', icon: 'file', onClick: () => run('wkt') },
+    ];
   }
 
   // New project: modules/home/ui/newproject.js

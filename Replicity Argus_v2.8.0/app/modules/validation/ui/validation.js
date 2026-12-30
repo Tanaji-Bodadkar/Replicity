@@ -37,7 +37,6 @@
     v.append(el('div.vhead', el('h1', 'Validation'), el('span#vaSub.sub', ''), el('div.spacer'),
       el('button.btn', { title: 'Import independently collected, authorised reference data (CSV or GeoJSON)', onclick: () => importDialog() }, icon('upload', 's16'), 'Import reference data'),
       el('button#vaSampleBtn.btn', { title: 'Draw a new stratified sample of road stretches to review against the original snapshots', onclick: e => newSample(e.currentTarget) }, icon('refresh', 's16'), 'New review sample'),
-      el('button.btn', { title: 'Export the validation summary and discrepancy report', onclick: e => exportMenu(e.currentTarget) }, icon('download', 's16'), 'Export', icon('down', 's14')),
       el('button.btn.ghost.icon', { title: 'Validation settings (time difference, tolerances, acceptance criteria)', onclick: () => settingsDialog() }, icon('sliders')),
       el('button.btn.ghost.icon', { title: 'Run the comparisons again', onclick: () => VA.load() }, icon('refresh'))));
     v.append(el('div#vaTabs.va-tabs'), el('div#vaBody.va-body'));
@@ -536,15 +535,16 @@
         try { await argus.validation.settings(S.project.id, v); m.close(); toast('Settings saved', 'ok'); VA.load(); } catch (e) { toast(e.message, 'err'); }
       } }, 'Save')] });
   }
-  function exportMenu(anchor) {
+  A.exports.section({ place: 90, icon: 'shield', title: 'Validation', view: 'validation', items: exportItems });
+  function exportItems(anchor) {
     const go = fmtKey => A.busy(anchor, async () => { const r = await argus.validation.exportAs(S.project.id, fmtKey); if (r) toast(`Saved ${r.path.split(/[\\/]/).pop()}`, 'ok'); }, 'Exporting…');
-    A.menu(anchor, [
+    return [
       { label: 'Excel workbook', icon: 'table', sub: 'Summary, every comparison, metrics, references, history', onClick: () => go('xlsx') },
       { label: 'PDF report', icon: 'file', sub: 'Summary, metrics and discrepancies', onClick: () => go('pdf') },
       { label: 'HTML report', icon: 'file', onClick: () => go('html') },
       { label: 'GeoJSON', icon: 'map', sub: 'Compared road stretches with their results', onClick: () => go('geojson') },
       '-',
       { label: 'No imagery, no Google Maps readings; reference values only where their licence allows', disabled: true },
-    ]);
+    ];
   }
 })();

@@ -188,9 +188,9 @@ this version was made, so the register marks the source as *pending*.
 
 ## Reports and exports
 
-* **Travel times screen → Export**, or **Export → Travel times** in the title bar: every reading, results per subpath, route lines,
+* **Export → Travel times** in the title bar: every reading, results per subpath, route lines,
   everything as one ZIP, or the format of the collector script.
-* **Dashboard → Export**: the report has a section on travel times with key figures, charts, findings, a table of the subpaths
+* **Export → Dashboard**: the report has a section on travel times with key figures, charts, findings, a table of the subpaths
   (60 at most) and, when two periods are compared, the difference over matched pairs.
 * **Excel report**: the sheet *Travel Times* with one row per subpath.
 * **Complete project data**: the folder `traveltimes/` with `readings.csv`, `subpaths.csv`, `times_of_day.csv`, `routes.geojson`,

@@ -23,8 +23,7 @@
 
   A.initMap = function () {
     const v = $('#view-map');
-    const head = el('div.vhead', el('h1', 'Spatial context'), el('span#mapSub.sub', ''), el('div.spacer'),
-      el('button.btn', { title: 'Export GIS layers, tables, the boundary or this snapshot', onclick: e => exportMenu(e.currentTarget) }, icon('download', 's16'), 'Export', icon('down', 's14')));
+    const head = el('div.vhead', el('h1', 'Spatial context'), el('span#mapSub.sub', ''), el('div.spacer'));
     const wrap = el('div.mapwrap', el('div#leaf', { style: { position: 'absolute', inset: 0 } }));
     layerBox = el('div.layers');
     panelCtx = el('div');
@@ -157,16 +156,13 @@
     if (on.studyarea) g.addTo(map);
   }
   A.spatialBounds = () => { if (!map || !map.getSize().x) return null; const b = map.getBounds(); return { s: b.getSouth(), w: b.getWest(), n: b.getNorth(), e: b.getEast() }; };
-  function exportMenu(anchor) {
-    if (!S.project) return toast('Open a project first', 'err');
-    A.menu(anchor, [
+  A.exports.section({
+    place: 30, icon: 'map', title: 'Spatial', view: 'map',
+    items: () => [
       { label: 'This snapshot as GeoJSON', sub: 'Congested stretches and spots at the time shown (quick)', icon: 'pin', onClick: exportGeo },
-      { label: 'GIS layers (GeoJSON)…', sub: 'Study area, roads, corridors, junctions, hotspots', icon: 'layersplus', onClick: () => A.openExport('geojson') },
       { label: 'Visible area only…', sub: 'Any format, limited to the map view', icon: 'fit', onClick: () => A.openExport('xlsx', { areaMode: 'view' }) },
-      '-',
-      { label: 'All export options…', icon: 'download', onClick: () => A.openExport('xlsx') },
-    ]);
-  }
+    ],
+  });
 
   function drawRoads() {
     const g = L_.roads; g.clearLayers();

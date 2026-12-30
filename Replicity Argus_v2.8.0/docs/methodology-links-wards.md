@@ -206,7 +206,7 @@ file can be GeoJSON, KML or KMZ, with LineString or MultiLineString features.
 
 ## 8. Exports
 
-The Wards and Links screens export what they show, with the same filters:
+**Export → Wards** and **Export → Links** in the title bar save what these screens show, with the same filters:
 
 - ward ranking and links table (CSV),
 - a workbook (Excel: method and settings, ward ranking with a WCI chart, ward hourly profile, links, corrections),
@@ -215,7 +215,7 @@ The Wards and Links screens export what they show, with the same filters:
   screens' maps use five equal classes of the range in the current selection.
 
 KML attributes are declared once in a `Schema`, and each placemark carries `SimpleData` values. The main report
-workbook (*Export*) also contains the ward and link sheets. Column definitions are shared by every format
+workbook (*Export → Whole project*) also contains the ward and link sheets. Column definitions are shared by every format
 (`app/modules/exports/lib/tables.js`), so a column means the same thing everywhere. Dates in files are ISO 8601; the screens
 show DD/MM/YYYY and 24-hour time.
 

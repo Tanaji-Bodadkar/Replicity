@@ -16,6 +16,23 @@ const js = code => ({ eval: `(() => { ${code}; return 1; })()` });
 // Ask Argus: the text of the last answer, and a question with the wait for its answer.
 const answer = `[...document.querySelectorAll('#chat .msg.bot')].pop().innerText.replace(/\\s+/g, ' ')`;
 const say = q => [js(`A.ask(${JSON.stringify(q)})`), { wait: 120 }, { waitFor: `[...document.querySelectorAll('#chat .msg.me')].pop().innerText === ${JSON.stringify(q)} && !/Working…|^Asking/.test(${answer})`, timeout: 15000 }, { wait: 120 }];
+// The Export button of the title bar: a section and one of its entries. Without `item` the section stays open.
+const exportFrom = (section, item) => [click('#exportBtn'), { waitFor: "document.querySelector('.menu .mi')", timeout: 5000 }, by('.menu .mi', `/^${section}$/`),
+  { waitFor: "(m => !!m && m.textContent === 'All sections')(document.querySelector('.menu .mi'))", timeout: 10000 }, { wait: 150 }, ...(item ? [by('.menu .mi', item)] : [])];
+// In the page: opens every section of the Export button. Resolves to { list: their names in order, bad: what is wrong with one }.
+const exportMenus = `(async () => {
+  const items = () => [...document.querySelectorAll('.menu .mi')], until = async f => { for (let i = 0; i < 200 && !f(); i++) await new Promise(r => setTimeout(r, 25)); return f(); };
+  const start = async () => { document.querySelector('#exportBtn').click(); await until(() => items().length); return items(); };
+  const list = (await start()).map(m => m.textContent), bad = [];
+  for (const [i, name] of list.entries()) {
+    (await start())[i].click();
+    if (!await until(() => items().length && items()[0].textContent === 'All sections')) { bad.push(name + ': does not open'); continue; }
+    const t = items().slice(1).map(m => m.innerText);
+    if (!t.length || /undefined|NaN|null|\\[object/.test(t.join())) bad.push(name + ': ' + t.join(' | '));
+  }
+  document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+  return { list, bad };
+})()`;
 const START = [{ wait: 2500 }, { resize: [1440, 900] }, { wait: 400 }];
 
 // Starts the app in <work>/<part> (projects, userData), drives it and returns one result for each check, for errors of the page
@@ -74,4 +91,4 @@ async function runParts(PARTS, after, work, t0) {
   console.log(`\n${results.length - failed} passed, ${failed} failed in ${Math.round((Date.now() - t0) / 1000)} s. Shots: ${work}/<part>/shots`);
   process.exit(failed ? 1 : 0);
 }
-module.exports = { ROOT, check, T, same, click, by, put, js, answer, say, START, launch, copyApp, runParts };
+module.exports = { ROOT, check, T, same, click, by, put, js, answer, say, exportFrom, exportMenus, START, launch, copyApp, runParts };

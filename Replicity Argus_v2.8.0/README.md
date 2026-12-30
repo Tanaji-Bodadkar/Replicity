@@ -102,8 +102,8 @@ A project is one study area.
    Network, Spatial, Hotspots, Wards and Links show the congestion on the traffic map. **Network** shows a snapshot as Google Maps
    showed it at that time, at every zoom; *Compare on Google Maps* opens the same place there, with the traffic of now.
 6. The sign ⓘ beside a figure explains it: what it means, how it was calculated with the present values, and its limits.
-7. **Export** writes Excel, CSV, GeoJSON and MP4 files, the travel times, and the study boundary as KML. The Dashboard also makes a
-   PDF report.
+7. **Export** in the title bar lists the sections of Argus; choose one, then what to save from it: Excel, CSV, GeoJSON and MP4 files,
+   the travel times, the study boundary as KML, or the Dashboard as a PDF report.
 
 Past traffic cannot be downloaded, so start capturing before the period you want to study.
 The full manual is in the program: press **F1**.
@@ -157,7 +157,7 @@ projects, settings and captures are there. Afterwards you can delete the old fol
 after its window is closed: right-click the icon there → *Quit*. Rounds that are due until the new version runs are missed.
 
 **Move to another computer:** install ARGUS there and copy the projects folder. To move a single project instead, choose
-**Export** → *Complete project data* and tick **Include the whole project folder**. Without that tick the snapshots, travel-time
+**Export** → *Whole project* → *Complete project data* and tick **Include the whole project folder**. Without that tick the snapshots, travel-time
 readings and captures stay behind. On the other computer, open the ZIP with *Import project archive…* on the Projects screen.
 Enter keys again: they are encrypted for one user account and cannot be copied.
 

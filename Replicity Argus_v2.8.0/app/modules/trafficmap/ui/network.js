@@ -116,14 +116,17 @@
   A.openPlace = (lat, lon) => { argus.openExternal(A.googlePlaceUrl(lat, lon)); toast(`${lat.toFixed(5)}, ${lon.toFixed(5)} opens in Google Maps in your browser`, 'info'); };
   let viewer, panel, stampEl, plainEl, emptyEl, legendEl, creditEl;
   const segBtns = {};
+  A.exports.section({
+    place: 20, icon: 'network', title: 'Network', view: 'network',
+    items: () => [{ label: 'Time-lapse video (MP4)…', icon: 'video', sub: 'The selected day or all days, as shown on Network', disabled: !S.frames.length, onClick: () => A.exportVideo() }],
+  });
   A.initNetwork = function () {
     const v = $('#view-network');
     const modeSeg = el('div.seg', [['traffic', 'Traffic view', 'T'], ['normal', 'Normal map', 'N'], ['marked', 'Congested roads marked', 'C']].map(([k, label, key]) =>
       segBtns[k] = el('button', { title: `${label} (${key})`, onclick: () => A.setMode(k) }, label)));
     const ringT = el('button.toggle', { title: 'Ring congested spots (R)', onclick: () => { S.rings = !S.rings; A.bus.emit('mode'); } }, icon('ring', 's16'), 'Rings');
     const labT = el('button.toggle', { title: 'Spot numbers', onclick: () => { S.labels = !S.labels; A.bus.emit('mode'); } }, icon('tag', 's16'), 'Numbers');
-    const head = el('div.vhead', el('h1', 'Network snapshot'), el('span#netSub.sub', ''), el('div.spacer'), modeSeg, ringT, labT,
-      el('button.btn', { title: 'Export the day as a time-lapse video', onclick: () => A.exportVideo() }, icon('video', 's16'), 'Export video'));
+    const head = el('div.vhead', el('h1', 'Network snapshot'), el('span#netSub.sub', ''), el('div.spacer'), modeSeg, ringT, labT);
     const host = el('div.viewer');
     stampEl = el('div.stamp.hidden');
     plainEl = el('button.plain-look.hidden', { onclick: () => A.openManual('network') }, icon('info', 's14'), 'Only one zoom level stored');

@@ -119,7 +119,7 @@ Each key figure then shows B's value and the change from B to A:
 
 ## Exports
 
-All exports use the dashboard's current selection.
+**Export → Dashboard** in the title bar. All these exports use the dashboard's current selection.
 
 | Export | What it contains |
 |---|---|

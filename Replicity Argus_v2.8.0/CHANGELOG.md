@@ -19,6 +19,14 @@
 * **New look of the rings around congested spots.** They are round, have a white edge, and show the level of the spot by colour and line width:
   amber moderate, red heavy, dark red severe (before: the same red rectangle for all). Worse spots lie on top, the numbers sit on the ring as
   badges, and the spot under the mouse glows. The same in Network, the spot window, Ask Argus and the MP4 film. Only the drawing changed, no figure.
+* **One Export button for all of Argus.** *Export* in the title bar lists the sections (whole project, Dashboard, Network, Wards …), with the one
+  of the open screen first; choosing a section shows what can be saved from it. The Export buttons of the single screens are gone. Every
+  export still uses the days, times and filters of its own screen, and no longer needs that screen to be open. The workbook with
+  wards and links, which Wards and Links both offered, stands under Wards. The files themselves are unchanged.
+
+### Fixed
+* **The list of projects in the title bar closes with a click outside.** It stayed open until an entry was chosen, and did not open under its
+  button. All menus now also close with a click on the zoom buttons or the search box of a map.
 
 ## 2.8.0 — 2026-12-26
 

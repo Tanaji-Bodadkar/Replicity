@@ -39,7 +39,7 @@ Open **Links**, press **Subpaths** in the header.
   the snapshot table and the Argus links along it. Click a point in the chart or a row in the table to colour the
   route by that snapshot; otherwise the route is coloured by how often each stretch was congested.
 * **Edit**, **Reverse** (adds the opposite direction), **Remove** (the subpath is moved aside, not erased).
-* **Export** — one row per subpath and snapshot (CSV), one row per subpath (CSV), routes with results (GeoJSON), or a
+* **Export → Subpaths** (title bar) — one row per subpath and snapshot (CSV), one row per subpath (CSV), routes with results (GeoJSON), or a
   blank template (CSV).
 * The sliders button sets the joining distance (10–200 m, default 50 m) and the route choice (prefer main roads,
   default; or shortest). Validity and congestion thresholds and class weights are the link settings in

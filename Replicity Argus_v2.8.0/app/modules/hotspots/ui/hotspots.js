@@ -9,9 +9,7 @@
 
   A.initHotspots = function () {
     const v = $('#view-hotspots');
-    v.append(el('div.vhead', el('h1', 'Hotspots'), el('span#hsSub.sub', ''), el('div.spacer'),
-      el('button.btn', { title: 'Corridor ranking as CSV (same columns as v0.1)', onclick: exportCsv }, icon('download', 's16'), 'Export CSV'),
-      el('button.btn', { title: 'Excel report, GeoJSON and more, for this day and time window', onclick: () => A.openExport('xlsx', { dateMode: q.day === 'all' ? 'all' : 'day', window: ['all', 'am', 'mid', 'pm'][q.win] }) }, icon('table', 's16'), 'More exports…')));
+    v.append(el('div.vhead', el('h1', 'Hotspots'), el('span#hsSub.sub', ''), el('div.spacer')));
     v.append(el('div#hsFilters.filters'));
     v.append(el('div.vbody', el('div#hsMain.scroll', { style: { flex: 1, minWidth: 0 } }), el('div.panel#hsPanel', el('div#hsDetail.panel-scroll'))));
     A.bus.on('view', vw => { if (vw === 'hotspots') load(); });
@@ -149,8 +147,16 @@
       } catch (e) { clear(holder); }
     }
   }
+  A.exports.section({
+    place: 40, icon: 'flame', title: 'Hotspots', view: 'hotspots',
+    items: anchor => [
+      { label: 'Corridor ranking (CSV)', sub: 'For the day and time window chosen on Hotspots', icon: 'table', onClick: () => A.busy(anchor, exportCsv) },
+      { label: 'Excel report, GeoJSON and more…', sub: 'The export window, set to this day and time window', icon: 'download', onClick: () => A.openExport('xlsx', { dateMode: q.day === 'all' ? 'all' : 'day', window: ['all', 'am', 'mid', 'pm'][q.win] }) },
+    ],
+  });
   async function exportCsv() {
-    if (!data) return;
+    const data = await argus.analysis.hotspots(S.project.id, query());   // the screen may not be loaded, or show an older selection
+    if (!data.corridors.length) { toast('No ranked corridors for the day and time window chosen on Hotspots.', 'err'); return; }
     const rows = [['rank', 'corridor', 'road_class', 'functional_class', 'congestion_km_h', 'heavy_km_h', 'recurrence_share', 'peak_date', 'peak_time', 'peak_congested_m'].join(',')];
     data.corridors.forEach((c, i) => rows.push([i + 1, csv(c.name), csv(c.classLabel), csv(c.functional), c.kmh, c.heavyKmh, c.recurrence, c.peak ? c.peak.date : '', c.peak ? fmt.hhmm(c.peak.hhmm) : '', c.peak ? c.peak.congM : ''].join(',')));
     const p = await argus.exportFile(`${S.project.id}_hotspots.csv`, rows.join('\r\n'), [{ name: 'CSV', extensions: ['csv'] }]);

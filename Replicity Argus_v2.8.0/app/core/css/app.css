@@ -232,7 +232,7 @@ svg.i.s20 { width: 20px; height: 20px; }
 .toast { background: var(--navy); color: #fff; padding: 10px 14px; border-radius: 9px; box-shadow: var(--shadow-2); font-size: 12.5px; max-width: 420px; animation: fade .15s ease-out; display: flex; gap: 9px; align-items: center; }
 .toast.err { background: #8E1F16; }
 /* menu */
-.menu { position: fixed; z-index: 150; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-2); padding: 6px; min-width: 260px; }
+.menu { position: fixed; z-index: 150; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-2); padding: 6px; min-width: 260px; max-height: calc(100vh - 64px); overflow-y: auto; }
 .menu .mi { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 7px; cursor: pointer; }
 .menu .mi:hover { background: var(--hover); }
 .menu .mi .ck { width: 16px; color: var(--navy); }

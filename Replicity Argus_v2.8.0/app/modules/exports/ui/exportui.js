@@ -1,5 +1,5 @@
 'use strict';
-/* Unified export: menu (top bar, Capture, Spatial, Hotspots) and one dialog with shared filters
+/* Unified export: the section "Whole project" of the Export button and one dialog with shared filters
    (dates, time of day, severity, geographic area) for CSV, Excel, GeoJSON, MP4, travel times, study boundary and
    the complete project. Files are written by the main process; progress arrives as export:progress events. */
 (function () {
@@ -29,10 +29,11 @@
   ];
   const WINDOWS = [['all', 'All day', null, null], ['am', 'AM peak 08:00–11:00', '08:00', '11:00'], ['mid', 'Midday 11:00–16:00', '11:00', '16:00'], ['pm', 'PM peak 17:00–21:00', '17:00', '21:00'], ['custom', 'Custom…', null, null]];
 
-  A.exportMenu = function (anchor) {
-    if (!S.project) { toast('Open or create a project first.', 'err'); return; }
-    A.menu(anchor, FORMATS.map(([k, label, ic, sub]) => ({ label, sub, icon: ic, onClick: () => A.openExport(k) })));
-  };
+  // Video, travel times and boundary stand in the sections of Network, Travel times and Capture.
+  A.exports.section({
+    place: 0, icon: 'package', title: 'Whole project',
+    items: () => FORMATS.filter(([k]) => ['xlsx', 'csv', 'geojson', 'project'].includes(k)).map(([k, label, ic, sub]) => ({ label, sub, icon: ic, onClick: () => A.openExport(k) })),
+  });
 
   // Runs an export spec through the main process with progress and a result notification.
   A.runExport = async function (spec, onProgress) {
@@ -185,7 +186,7 @@
         opt.kind = el('select.input', { onchange: () => { what.textContent = about(); } }, A.TT_EXPORTS.map(([k, l]) => el('option', { value: k }, l)));
         const about = () => `${A.TT_EXPORTS.find(x => x[0] === opt.kind.value)[2]}.`, what = el('div.faint', { style: { fontSize: '12.5px' } }, about());
         box.append(el('div.sect-h', icon('clock', 's14'), 'Travel times'), el('div.field', el('label', 'File'), opt.kind), what,
-          el('div.faint', { style: { fontSize: '12px' } }, 'Severity and area do not apply: travel times come from Mapbox for each subpath, not from the traffic map. To choose routes or subpaths, export from the Travel times screen.'));
+          el('div.faint', { style: { fontSize: '12px' } }, 'Severity and area do not apply: travel times come from Mapbox for each subpath, not from the traffic map. To choose routes or subpaths, set them on the Travel times screen and use Export → Travel times.'));
       } else if (f === 'boundary') {
         opt.bfmt = el('select.input', [['geojson', 'GeoJSON (.geojson) — QGIS, ArcGIS, web maps'], ['kml', 'KML (.kml) — Google Earth'], ['csv', 'Corner list (.csv) — latitude, longitude'], ['wkt', 'WKT (.txt) — databases']].map(([k, l]) => el('option', { value: k }, l)));
         const sa = Aoi.studyAreaOf(S.project);

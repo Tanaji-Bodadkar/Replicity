@@ -7,7 +7,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { ROOT, check, T, click, by, put, js, answer, say, START, launch, runParts } = require('../support/window');
+const { ROOT, check, T, click, by, put, js, answer, say, exportFrom, START, launch, runParts } = require('../support/window');
 
 const WORK = process.env.ARGUS_TEST_DIR || fs.mkdtempSync(path.join(os.tmpdir(), 'argus-e2e-days-'));
 
@@ -45,7 +45,7 @@ async function main() {
       check(`(t => /No traffic data here/.test(t) || t)(${hover('.spotm .heat > div.nd')})`, 'the short explanation is back under the pointer'), { key: 'Escape' }, { wait: 300 },
       check("!document.querySelector('.spotm') && [...document.querySelectorAll('.tip, .ac-tip')].every(t => !t.offsetParent && getComputedStyle(t).display === 'none')", 'and goes with the window when that is closed with a key'),
       // the video leaves out the snapshot marked invalid
-      by('#view-network button', '/Export video/'), { waitFor: "document.querySelector('#vidGo')", timeout: 8000 }, { wait: 200 }, check("(t => t.join() === 'Selected day (15 Dec, 5 snapshots),All days (11 snapshots)' || t)([...document.querySelectorAll('.modal select')].find(x => /Selected day/.test(x.innerText)).innerText.trim().split(/\\s*\\n\\s*/))", 'the video counts the snapshots it will show'), { key: 'Escape' }, { wait: 300 },
+      ...exportFrom('Network', '/Time-lapse video/'), { waitFor: "document.querySelector('#vidGo')", timeout: 8000 }, { wait: 200 }, check("(t => t.join() === 'Selected day (15 Dec, 5 snapshots),All days (11 snapshots)' || t)([...document.querySelectorAll('.modal select')].find(x => /Selected day/.test(x.innerText)).innerText.trim().split(/\\s*\\n\\s*/))", 'the video counts the snapshots it will show'), { key: 'Escape' }, { wait: 300 },
       // Ask Argus
       ...say('most congested time on 15 dec'), has('the worst time leaves both out', hh(max(day2)), `${km(max(day2))} km congested against an average of ${mean(day2).toFixed(1)} km over ${day2.length} snapshots`, '1 without traffic data left out'),
       check(`(t => (t.match(/Dr\\. Bhapkar Marg/g) || []).length === 1 || t)(${answer})`, 'a road is named once, not once for each of its parts'),
@@ -81,8 +81,11 @@ async function main() {
       check("(v => v.join() === 'seg_id,road' || v)([...document.querySelectorAll('.ex-impm select')].map(s => s.value))", 'the fields with the ID and the name are found'),
       put('.ex-impm textarea', 'Test network of the window test'), by('.ex-impm button', '/Import and match/'), { waitFor: "/CITY-9/.test((document.querySelector('#lkPanel') || {}).innerText || '')", timeout: 20000 }, { wait: 500 }, { shot: '02-set' },
       check("(r => r.join('|') === 'CITY-1 matched|CITY-2 matched|CITY-3 matched|CITY-9 unmatched' || r)([...document.querySelectorAll('#lkPanel tr.r')].map(tr => `${tr.cells[0].innerText} ${tr.cells[3].innerText.trim().toLowerCase()}`).sort())", 'three roads are found again and the far line is not'),
+      // the Export button saves the link set from another screen, with no set open
+      check("![...document.querySelectorAll('#lkPanel button')].some(b => /export/i.test(b.textContent))", 'the panel of a link set has no Export button of its own'), js('A.extLinks.exit()'),
       // the area map: a tick box keeps the focus after a click, the keys of the drawing still work
-      by('.rail-btn', '/^\\s*Capture/'), { waitFor: "document.querySelector('#aoiPoly') && A.captureEditor()", timeout: 10000 }, { wait: 900 }, js("const c = document.createElement('input'); c.type = 'checkbox'; c.id = 'tmpBox'; document.querySelector('#capSide').prepend(c)"), click('#aoiPoly'), { wait: 200 },
+      by('.rail-btn', '/^\\s*Capture/'), { waitFor: "document.querySelector('#aoiPoly') && A.captureEditor()", timeout: 10000 }, { wait: 900 },
+      ...exportFrom('Link sets', '/Crosswalk/'), { waitFor: "/Saved .*crosswalk/.test(document.body.innerText)", timeout: 20000 }, check("A.S.view === 'capture' && !A.extLinks.active() && /Saved .*crosswalk/.test(document.body.innerText)", 'the crosswalk of a link set is saved from Capture'), js("const c = document.createElement('input'); c.type = 'checkbox'; c.id = 'tmpBox'; document.querySelector('#capSide').prepend(c)"), click('#aoiPoly'), { wait: 200 },
       ...[[19.862, 75.318], [19.862, 75.338], [19.874, 75.330]].flatMap(([a, b]) => [{ clickAt: `A.capturePx(${a}, ${b})` }, { wait: 420 }]), click('#tmpBox'), { wait: 100 }, check("document.activeElement.id === 'tmpBox' && A.captureEditor().drawingPoints() === 3 || [document.activeElement.id, A.captureEditor().drawingPoints()]", 'three corners are placed and a tick box has the focus'),
       { key: 'Enter' }, { wait: 300 }, check("A.captureEditor().mode === 'view' && /Not saved/i.test(document.querySelector('#areaCard').innerText) || [A.captureEditor().mode, document.querySelector('#areaCard').innerText.slice(0, 80)]", 'Enter finishes the area'), { shot: '03-area' },
       ...roadData('0\nall matched', 'and is matched again when Links is opened'),

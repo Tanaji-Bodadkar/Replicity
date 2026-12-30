@@ -12,7 +12,7 @@
     // Native append() turns null into the text "null": pass only real nodes.
     b.append(...[icon('map', 's16'), el('span.pname', S.project.name), S.project.city ? el('span.pcity', S.project.city.split(',')[0]) : null, icon('down', 's14')].filter(Boolean));
   }
-  async function projectMenu(e) {
+  async function projectMenu() {
     await A.loadProjects();
     // Quick switch between the most recent projects; the project screen has the full list.
     const recent = (S.settings.recentProjects || []).map(r => r.id);
@@ -20,7 +20,7 @@
     const items = ordered.map(p => ({ label: p.name, sub: p.city || '', checked: S.project && p.id === S.project.id, onClick: () => A.openProject(p.id).catch(err => toast(err.message, 'err')) }));
     items.push('-', { label: 'All projects…', icon: 'grid', onClick: () => A.showHome() }, { label: 'New project…', icon: 'plus', onClick: () => A.newProject() });
     if (S.project) items.push({ label: 'Open project folder', icon: 'folder', onClick: async () => argus.openPath(await argus.projects.dir(S.project.id)) });
-    menu(e.currentTarget, items);
+    menu($('#projBtn'), items);   // not event.currentTarget: that is null after the await
   }
   A.renderProjectButton = renderProjectButton;
 
@@ -115,7 +115,7 @@
     $('#homeBtn').addEventListener('click', () => A.showHome());
     $('#capPill').addEventListener('click', () => setView('capture'));
     $('#settingsBtn').addEventListener('click', () => A.openSettings());
-    $('#exportBtn').addEventListener('click', e => A.exportMenu(e.currentTarget));
+    $('#exportBtn').addEventListener('click', e => A.exports.menu(e.currentTarget));
     $('#chatToggle').addEventListener('click', () => setChat(!S.chatOpen, true));
     const pref = localStorage.getItem('argus.chatOpen');
     S.chatOpen = pref != null ? pref === '1' : innerWidth >= 1360;

@@ -198,7 +198,7 @@ The levels are settings. A missing reference never becomes a pass.
 
 ## Exports
 
-**Validation → Export** writes:
+**Export → Validation** (title bar) writes:
 
 - an Excel workbook (Summary, Comparisons, Metrics, References, Audit);
 - an HTML or PDF report (the three questions, metrics and confusion matrices, up to 400 discrepancies, sources and

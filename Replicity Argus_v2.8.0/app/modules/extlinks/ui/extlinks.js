@@ -161,21 +161,27 @@
 
   function header(panel, compact) {
     const d = X.data, s = d.set;
-    const exportBtn = el('button.btn.sm', { onclick: e => A.menu(e.currentTarget, [
-      { label: 'Crosswalk (CSV)', icon: 'table', sub: 'One row per external link and Argus link, with the source of each match', onClick: () => doExport('crosswalk-csv') },
-      { label: 'External links with derived metrics (CSV)', icon: 'table', onClick: () => doExport('metrics-csv') },
-      { label: 'External links with derived metrics (GeoJSON)', icon: 'road', sub: 'Original attributes kept with a src_ prefix', onClick: () => doExport('geojson') },
-    ]) }, icon('download', 's14'), 'Export', icon('down', 's12'));
     panel.append(el('div.sect',
       el('div.row', { style: { gap: '8px', alignItems: 'center' } }, el('button.btn.ghost.sm', { onclick: exit }, icon('prev', 's14'), 'All links'), el('div.spacer'),
-        el('button.btn.sm.ghost', { title: 'Other link sets, import, remove', onclick: manager }, icon('layersplus', 's14'), 'Link sets'), exportBtn),
+        el('button.btn.sm.ghost', { title: 'Other link sets, import, remove', onclick: manager }, icon('layersplus', 's14'), 'Link sets')),
       el('div.big-name', { style: { marginTop: '8px' } }, s.label, compact ? el('span.faint', { style: { fontWeight: 400, fontSize: '12.5px' } }, `  ${s.id} · ±${s.tolerance} m`) : null),
       compact ? null : el('div.row', { style: { gap: '6px', flexWrap: 'wrap' } }, el('span.tagc', s.id), el('span.tagc', s.format), el('span.tagc', `${s.features.toLocaleString('en-IN')} lines`), el('span.tagc', `${num(s.lengthKm, 1)} km`), el('span.tagc', { title: 'Matching distance' }, `±${s.tolerance} m`), A.explain.icon('param.extTolerance')),
       compact ? null : el('div.ex-src', { style: { marginTop: '8px' } }, icon('info', 's14'), el('span', s.source)),
       compact ? null : el('div.faint', { style: { marginTop: '4px', fontSize: '12px' } }, `Matched to Argus network generation ${d.generation} on ${fmt.dmyhm(d.matchedAt)}. Metrics are derived from the matched Argus links (length-weighted), for ${A.filter.describeQ()}.`)));
   }
-  function doExport(kind) {
-    A.busy(null, async () => { const r = await argus.extlinks.export(pid(), X.set, kind, A.filter.apiQ()); if (r) toast(`Saved ${r.target}`); });
+  A.exports.section({
+    place: 64, icon: 'layersplus', title: 'Link sets', view: 'links',
+    async items() {
+      const sets = await argus.extlinks.list(pid());
+      if (!sets.length) return [{ label: 'This project has no link sets', sub: 'Links → Link sets brings one in', disabled: true }];
+      return sets.flatMap((s, i) => [...(i ? ['-'] : []),
+        { label: 'Crosswalk (CSV)', icon: 'table', sub: `${s.label}: one row per external link and Argus link, with the source of each match`, onClick: () => doExport(s.id, 'crosswalk-csv') },
+        { label: 'External links with derived metrics (CSV)', icon: 'table', sub: s.label, onClick: () => doExport(s.id, 'metrics-csv') },
+        { label: 'External links with derived metrics (GeoJSON)', icon: 'road', sub: `${s.label}: original attributes kept with a src_ prefix`, onClick: () => doExport(s.id, 'geojson') }]);
+    },
+  });
+  function doExport(set, kind) {
+    A.busy(null, async () => { const r = await argus.extlinks.export(pid(), set, kind, A.filter.apiQ()); if (r) toast(`Saved ${r.target}`); });
   }
   function renderList(panel) {
     clear(panel);

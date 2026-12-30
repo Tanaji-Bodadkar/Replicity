@@ -133,6 +133,8 @@ The scripts of a module run after those of the core, in the order of `module.jso
 * `A.S` is the state (open project, snapshots, chosen day and time). `A.figures.changed()` says that figures are out of date; the
   visible screen reads them again at the event `figures`.
 * `A.kit` has tiles, tables, bars and legends, `A.filter` the filter bar, `A.settings.section({ … })` adds a section to the settings.
+* `A.exports.section({ place, icon, title, view, items })` adds a section to the one Export button of the title bar. `items(anchor)` returns
+  the entries of the menu, or a promise of them. It must work without its screen having been opened. Screens have no Export button of their own.
 * A screen gets its element `#view-<id>` from the core; `views` in `module.json` gives label, icon, key and place in the rail.
 * To offer something to other modules, set `A.<name>` and add the name with a stand-in to `core/ui/contracts.js`.
 * The map of a snapshot comes from `trafficmap`: `A.mapPicture` (a view as a picture), `A.mapView` (the view with the whole study area),

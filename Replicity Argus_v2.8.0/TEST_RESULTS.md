@@ -4,6 +4,18 @@ Recorded as run; nothing is copied from expectations. Environment unless noted: 
 Electron 33.4.11 (`--no-sandbox` because of AppArmor), ffmpeg 6.1.1. Tests use temporary folders; real projects in
 `~/Documents/Replicity Argus/Projects` were only read (the Lucknow checks use a copy).
 
+## 2026-12-29 — After 2.8.0: menus close with a click outside
+
+Same computer, with no other Argus open. Only the suites that touch the change were run; it is not in `ARGUS-2.8.0.zip`.
+The two new checks of Start Capture (part *manage*) failed before the fix.
+
+| Suite | Command | Result |
+|---|---|---|
+| Unit | `npm run test:unit` | **324 pass, 0 fail, 4 skipped** |
+| Start Capture | `node test/e2e/run-e2e-capture.js` | **44 / 44 pass** |
+| Travel times | `node test/e2e/run-e2e-traveltimes.js`, each part by itself | **134 / 134 pass** |
+| Explanations | `node test/e2e/run-e2e-explain.js` | **93 / 93 pass** |
+
 ## 2026-12-26 — Version 2.8.0
 
 Computer: 4 cores, 8 GB of memory, with Argus 2.7.0 collecting travel times at the same time. All projects are made by the tests or are copies.

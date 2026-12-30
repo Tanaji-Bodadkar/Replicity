@@ -69,7 +69,7 @@
   A.initTravelTimes = function () {
     const v = $('#view-traveltimes'), b = (id, ic, label, title, fn, down) => el('button.btn', { id, type: 'button', title, onclick: e => fn(e.currentTarget) }, icon(ic, 's16'), label, down ? icon('down', 's14') : null);
     v.append(el('div.vhead', el('h1', 'Travel times'), el('span#ttSub.sub', ''), el('div.spacer'), el('span#ttAt.faint.db-at', ''),
-      b('ttCmp', 'chart', 'Compare', 'Compare the selection with another period', compareMenu, true), b('ttImp', 'upload', 'Import', 'Import result files of the Mapbox collector script (LinkTT)', importFiles), b('ttExp', 'download', 'Export', 'Export the readings and results of this selection', exportMenu, true),
+      b('ttCmp', 'chart', 'Compare', 'Compare the selection with another period', compareMenu, true), b('ttImp', 'upload', 'Import', 'Import result files of the Mapbox collector script (LinkTT)', importFiles),
       el('button#ttSet.btn.ghost.icon', { type: 'button', title: 'Limits used in the analysis', 'aria-label': 'Analysis settings', onclick: openSettings }, icon('sliders')), el('button.btn.ghost.icon', { type: 'button', title: 'Refresh now', 'aria-label': 'Refresh now', onclick: () => D.load(true) }, icon('refresh'))),
       el('div#ttFilters'), el('div#ttNotes.db-notes'), el('div#ttScroll.db-scroll', el('div#ttBody.db-body')));
     D.mapBox = el('div.tt-mapbox', el('div.tt-lmap'), el('div.lv-legend'));
@@ -142,7 +142,7 @@
     if (!st) return;
     hideTip(); clear(body); clear($('#ttNotes'));
     const has = !!st.readings;
-    for (const b of ['ttCmp', 'ttExp']) $('#' + b).disabled = !has;
+    $('#ttCmp').disabled = !has;
     $('#ttCmp').classList.toggle('on', !!D.cmpQ);
     $('#ttSub').textContent = has ? `${plural(r.totals.n, 'valid reading')} · ${describeQ()}` : ''; $('#ttAt').textContent = `Updated ${fmt.hm24(D.at)}`;
     if (!has) { body.append(empty()); return; }
@@ -448,7 +448,7 @@
       el('div.faint', 'Times in the files are read as India Standard Time, as the script writes them. Values are stored as they are; route lines come from the GeoJSON file beside each CSV.')),
     footer: [el('div.spacer'), el('button.btn', { type: 'button', onclick: () => m.close() }, 'Cancel'), el('button#ttImpGo.btn.primary', { type: 'button', disabled: !rep.added, onclick: e => A.busy(e.currentTarget, async () => { const x = await argus.travelTimes.importFiles(id, rep.token); m.close(); toast(`${plural(x.added, 'reading')} imported.`); }) }, rep.added ? `Import ${plural(rep.added, 'reading')}` : 'Nothing new to import')] });
   }
-  // [kind, name, what it holds, icon]: the menu of this screen and the export window offer the same files.
+  // [kind, name, what it holds, icon]: the section of the Export button and the export window offer the same files.
   A.TT_EXPORTS = [
     ['package', 'Everything (ZIP)', 'Readings, results, route lines, and a description of every column', 'file'],
     ['readings-csv', 'Every reading (CSV)', 'One row per reading with the values of Mapbox and the calculated ones', 'table'], ['summary-csv', 'Results per subpath (CSV)', 'The figures of the Travel times screen with their inputs', 'table'],
@@ -461,9 +461,11 @@
     if (r) toast(`Saved: ${r.target}`, 'ok', { actions: [{ label: 'Show in folder', onClick: () => argus.showItem(r.target) }] });
     return r;
   };
-  function exportMenu(anchor) {
+  A.exports.section({ place: 100, icon: 'clock', title: 'Travel times', view: 'traveltimes', items: exportItems });
+  async function exportItems(anchor) {
+    if (!(await argus.travelTimes.stats(pid())).readings) return [{ label: 'This project has no travel times yet', sub: 'Start Capture collects them from Mapbox', disabled: true }];
     const it = ([kind, label, sub, ic]) => ({ label, sub, icon: ic, onClick: () => A.busy(anchor, () => A.exportTravelTimes(kind, apiQ()), 'Writing…') }), l = A.TT_EXPORTS.map(it);
-    A.menu(anchor, [l[0], '-', ...l.slice(1, 4), '-', ...l.slice(4)]);
+    return [l[0], '-', ...l.slice(1, 4), '-', ...l.slice(4)];
   }
 
   // ================================================================= card on the Dashboard

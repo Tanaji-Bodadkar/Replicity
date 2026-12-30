@@ -55,7 +55,7 @@
       },
       startCapture: off.say, proposeArea: off.say,
     }),
-    exports: off => ({ exportMenu: off.say, openExport: off.say, runExport: () => Promise.reject(off.no()) }),
+    exports: off => ({ openExport: off.say, runExport: () => Promise.reject(off.no()) }),
     links: off => ({
       linkData: {
         st: { ver: 0, prep: null, data: null }, K: { map: null, layer: null, lines: new Map(), rows: new Map(), geom: null, load: nothing },

@@ -20,14 +20,15 @@
   };
   K.metricLabel = () => LMETRICS[K.metric][0];
   A.bus.on('figures', () => { if (S.view === 'links') K.load(); });
-  function exportMenu(anchor) {
+  // The workbook with wards and links stands in the section Wards.
+  A.exports.section({ place: 60, icon: 'road', title: 'Links', view: 'links', items: exportItems });
+  function exportItems(anchor) {
     const run = (kind, o) => A.linkData.runExport(anchor, kind, o);
-    A.menu(anchor, [
+    return [
       { label: 'Links table (CSV)', icon: 'table', onClick: () => run('links-csv') },
-      { label: 'Ward and link workbook (Excel)', icon: 'table', onClick: () => run('links-xlsx') },
       { label: 'Links with metrics (GeoJSON)', icon: 'road', onClick: () => run('links-geojson') },
       { label: 'Links with metrics (KML)', icon: 'globe', sub: `Coloured by ${K.metricLabel()}`, onClick: () => run('links-kml', { metric: K.metric }) },
-    ]);
+    ];
   }
 
   A.initLinks = function () {
@@ -36,7 +37,6 @@
       el('button.btn', { title: 'Start–end paths (for example the travel-time subpaths of a traffic model) analysed along their road route', onclick: () => A.subpaths && A.subpaths.open() }, icon('road', 's16'), 'Subpaths'),
       el('button.btn', { title: 'External link networks (a city GIS layer, a model network…) matched to Argus links', onclick: () => A.extLinks && A.extLinks.open() }, icon('layersplus', 's16'), 'Link sets'),
       el('button#lkCmp.btn', { title: 'Compare the links ticked in the table', onclick: compareLinks, disabled: true }, icon('chart', 's16'), 'Compare'),
-      el('button.btn', { title: 'Export the link analysis', onclick: e => exportMenu(e.currentTarget) }, icon('download', 's16'), 'Export', icon('down', 's14')),
       el('button.btn.ghost.icon', { title: 'Analysis settings (thresholds and index weights)', onclick: A.linkData.openSettings }, icon('sliders'))));
     v.append(el('div#lkFilters'), el('div.lv-prep#lkPrep'));
     v.append(el('div.vbody', el('div.mapwrap', el('div#lkMap', { style: { position: 'absolute', inset: 0 } }), el('div#lkMetric.lv-metric'), el('div#lkLegend.lv-legend')), el('div.panel.lv-panel.lv-wide', el('div#lkPanel.panel-scroll'))));

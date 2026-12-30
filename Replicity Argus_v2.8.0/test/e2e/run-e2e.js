@@ -9,6 +9,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const zlib = require('zlib');
+const { exportFrom, exportMenus } = require('../support/window');
 const { spawn, spawnSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -155,6 +156,13 @@ async function main() {
     // MP4.
     clearToasts, { eval: 'A.exportVideo(); "video"' }, { wait: 900 }, { clickSel: '#vidGo' },
     { waitFor: toastHas('Video saved'), timeout: 90000 }, check(toastHas('Video saved'), 'MP4 time-lapse exported'),
+    // The Export button from Capture: its section first, every section with its choices, and files of screens that were not opened yet.
+    { eval: "A.setView('capture'); 'capture'" }, { wait: 500 },
+    { eval: `${exportMenus}.then(r => (r.list.join() === 'Capture,Whole project,Dashboard,Network,Spatial,Hotspots,Wards,Links,Subpaths,Link sets,Validation,Travel times' && !r.bad.length ? 'PASS ' : 'FAIL ') + 'Export lists every section, the open screen first, and each has its choices' + (r.bad.length ? ' (' + r.bad.join('; ') + ')' : ' (' + r.list.join() + ')'))` },
+    check("![...document.querySelectorAll('#main button')].some(b => /export/i.test(b.textContent + b.title))", 'no screen has an Export button of its own'),
+    { clickSel: '#exportBtn' }, { wait: 300 }, { shot: '08b-export-sections' }, { key: 'Escape' }, { wait: 200 },
+    clearToasts, ...exportFrom('Hotspots', '/Corridor ranking/'), { waitFor: toastHas('_hotspots.csv'), timeout: 30000 }, check(toastHas('_hotspots.csv'), 'Hotspots ranking saved from Capture'),
+    clearToasts, ...exportFrom('Dashboard', '/Report .PDF./'), { waitFor: toastHas('Report saved'), timeout: 60000 }, check(`A.S.view === 'capture' && !A.dash.data && ${toastHas('Report saved')}`, 'Dashboard report saved from Capture, without opening the Dashboard'),
     // Other screens, settings and a small laptop window.
     // The map search still has the keyboard focus (digits typed there are text): leave it first.
     { eval: "document.activeElement && document.activeElement.blur(); 'blur'" },
@@ -178,7 +186,7 @@ async function main() {
     { eval: "(() => { const ov = document.querySelector('.db-chart[data-id=time] [data-role=overlay]'); const r = ov.getBoundingClientRect(); ov.dispatchEvent(new PointerEvent('pointermove', { clientX: r.right - 2, clientY: r.top + 10, bubbles: true })); ov.dispatchEvent(new MouseEvent('click', { bubbles: true })); return document.querySelector('.ac-tip').textContent; })()" }, { wait: 800 },
     check("A.S.view === 'network'", 'a Dashboard chart point opens its snapshot on Network'),
     { key: '1' }, { waitFor: "A.S.view === 'dashboard' && document.querySelectorAll('#dbBody .db-kpi').length === 8", timeout: 30000 },
-    clearToasts, { clickSel: '#dbExpBtn' }, { wait: 400 }, { eval: "(() => { [...document.querySelectorAll('.menu .mi')].find(m => /Report \\(PDF\\)/.test(m.textContent)).click(); return 'pdf'; })()" },
+    clearToasts, ...exportFrom('Dashboard', '/Report .PDF./'),
     { waitFor: toastHas('Report saved'), timeout: 60000 }, check(toastHas('Report saved'), 'Dashboard report saved as PDF'),
     // Snapshots: a thumbnail for every snapshot; one marked invalid leaves the analysis, then is restored.
     { key: '8' }, { waitFor: "A.S.view === 'gallery' && document.querySelectorAll('#view-gallery .gl-card').length === A.S.frames.length && [...document.querySelectorAll('#view-gallery .gl-card img')].every(i => i.complete && i.naturalWidth > 0)", timeout: 30000 },
@@ -212,7 +220,7 @@ async function main() {
     { key: '1' }, { waitFor: "A.S.view === 'dashboard' && !!document.querySelector('#dbBody [data-card=validation] .db-vgrid')", timeout: 30000 },
     check("(() => { const t = document.querySelector('#dbBody [data-card=validation]').textContent; return /Capture quality/.test(t) && /Source consistency/.test(t) && /no review sample/.test(t) && /Independent accuracy/.test(t) && /agreement on \\d+ comparisons/.test(t); })()", 'Dashboard shows capture quality, source consistency and independent accuracy separately'),
     { eval: "document.querySelector('#dbBody [data-card=validation]').scrollIntoView(); 'scrolled'" }, { wait: 400 }, { shot: '10i-dashboard-validation' },
-    clearToasts, { clickSel: '#dbExpBtn' }, { wait: 400 }, { eval: "(() => { [...document.querySelectorAll('.menu .mi')].find(m => /Report \\(HTML\\)/.test(m.textContent)).click(); return 'html'; })()" },
+    clearToasts, ...exportFrom('Dashboard', '/Report .HTML./'),
     { waitFor: toastHas('Report saved'), timeout: 60000 }, check(toastHas('Report saved'), 'Dashboard report saved as HTML'),
     // Validation from a ward and from a link.
     { key: '5' }, { waitFor: "A.S.view === 'wards' && (document.querySelectorAll('#wdPanel tr.r').length === 2 || [...document.querySelectorAll('#view-wards button')].some(b => b.textContent.trim() === 'Validation'))", timeout: 30000 },

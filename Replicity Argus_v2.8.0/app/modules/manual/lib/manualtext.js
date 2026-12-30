@@ -166,7 +166,7 @@
       h3('Time bar'),
       p('Day chips choose the day. The chart shows congested road length (or the congestion index before the road network is fetched) for every snapshot; a snapshot without any traffic colour is a gap, not a zero; click or drag on it to jump. Play runs the time-lapse at the chosen frames per second.'),
       h3('Time-lapse video'),
-      p('Export video writes an MP4 time-lapse (1920 × 1080) of the selected day or all days, with time, date, key figures, legend and optional rings. The map is the one of the Network screen, at the zoom level that shows the whole study area.'),
+      p('Export → Network writes an MP4 time-lapse (1920 × 1080) of the selected day or all days, with time, date, key figures, legend and optional rings. The map is the one of the Network screen, at the zoom level that shows the whole study area.'),
     ]);
     sec('spatial', 'Spatial and hotspots', [
       h3('Spatial layers'),
@@ -220,7 +220,7 @@
       ul([
         'Click a ward (map or table) for its figures, hourly, weekday and daily profile, road classes, land use, recurring and top links, and the junctions near congestion spots.',
         'Tick two or more wards and press Compare for a side-by-side table and hourly chart.',
-        'Export: ward ranking (CSV), the ward and link workbook (Excel), wards with metrics (GeoJSON, KML).',
+        'Export → Wards: ward ranking (CSV), the ward and link workbook (Excel), wards with metrics (GeoJSON, KML).',
       ]),
       h3('Links'),
       p('A link is a stretch of road between junctions with the same attributes, with a stable ID (LK000123) kept when the analysis is rebuilt. Frequency is the share of valid observations in which the link was congested; a link needs 3 valid observations (by default) to be ranked. Confidence combines the matching (is there a parallel road or a flyover within 10 m that could own the colour?) and the number of observations.'),
@@ -230,7 +230,7 @@
         'Exclude a link whose colour belongs to another road (a reason is required), include it again, mark it verified or add a note. Every correction is kept in the project with time, user and reason, and an excluded link leaves both link and ward figures.',
       ]),
       h3('Link sets (external links)'),
-      p('Link sets brings in another link network, such as the city\'s road-segment layer or a traffic-model network (GeoJSON, KML or KMZ lines in WGS84). Choose the ID and name attributes and the matching distance, and say where the data comes from and that you may use it. Argus matches every line to the Argus links along it: matched, partial or unmatched. Correct a match by hand (set links, no counterpart, back to automatic); every edit is kept. The metrics of an external link are derived from its Argus links, weighted by length. Export the crosswalk or the lines with metrics. Removing a set moves it aside in the project folder; nothing is deleted.'),
+      p('Link sets brings in another link network, such as the city\'s road-segment layer or a traffic-model network (GeoJSON, KML or KMZ lines in WGS84). Choose the ID and name attributes and the matching distance, and say where the data comes from and that you may use it. Argus matches every line to the Argus links along it: matched, partial or unmatched. Correct a match by hand (set links, no counterpart, back to automatic); every edit is kept. The metrics of an external link are derived from its Argus links, weighted by length. Export → Link sets saves the crosswalk or the lines with metrics. Removing a set moves it aside in the project folder; nothing is deleted.'),
       h3('Subpaths'),
       p('A subpath is a path between a start and an end coordinate, for example a travel-time subpath of a traffic model or a survey route. Open Links → Subpaths, then import a workbook (XLSX) or CSV with start and end latitude and longitude, or add a subpath by hand. Argus finds the path on the mapped roads (one-way streets respected) and reads the traffic colours along it in every snapshot of the selection.'),
       ul([
@@ -239,7 +239,7 @@
         'Route check: the Argus route length is compared with the reference length: within 5 %, review (5–10 %) or mismatch (over 10 %). A mismatch usually means the route took another road: edit the subpath and add a via point. Dashed routes on the map need review.',
         'Results per subpath: congestion frequency (share of valid snapshots in which at least 30 % of the observed route was slow or worse), mean congested share, congestion index (same weights as links and wards), coverage, congestion hours and peak hour, and the Argus links along the route. A snapshot is valid when at least half of the route showed a colour; road without colour is no data, never free flow. The same thresholds as for links apply (Analysis settings).',
         'The map colours the selected subpath along its length by how often each 20 m stretch was congested; click a snapshot in the chart or the table to colour it by that snapshot instead.',
-        'Export: one row per subpath and snapshot (CSV, with the definition columns first, so it can be joined to other subpath tables by subpath_id and snapshot time), one row per subpath (CSV), routes with results (GeoJSON), or a blank template.',
+        'Export → Subpaths: one row per subpath and snapshot (CSV, with the definition columns first, so it can be joined to other subpath tables by subpath_id and snapshot time), one row per subpath (CSV), routes with results (GeoJSON), or a blank template.',
         'Subpath definitions are kept in the project folder (subpaths/subpaths.json); a removed subpath is moved aside, not erased.',
       ]),
       p('The results on this screen are traffic colour classes along the route. They are not travel time, speed or delay: those come from Mapbox and are shown on the Travel times screen, for the same subpaths.'),
@@ -334,6 +334,7 @@
       ]),
     ]);
     sec('export', 'Exporting results', [
+      p('All exports start from one button: Export in the title bar. It lists the sections of Argus, with the one of the open screen first; choose a section, then what to save from it. Whole project holds the files that cover everything. The other sections use the days, times and filters set on their own screen, also when another screen is open.'),
       table(['Export', 'What it contains'], [
         ['Report (PDF)', 'Key figures, charts, ward, link and corridor tables, travel times, data quality, methodology, limitations, sources and licences, and the data behind every chart, for the selection and the comparison.'],
         ['Report (HTML)', 'The same report as one self-contained web page with chart tooltips.'],
@@ -345,7 +346,7 @@
         ['Travel times', 'Every reading, the results per subpath, the routes for GIS, all of it in one ZIP with a description of every column, or the format of the collector script.'],
         ['Complete project data', 'The workbook, GIS layers, CSV tables, travel times, boundary, settings and log as one ZIP or folder. Tick "Include the whole project folder" to back up the project or to open it on another PC (Projects screen → Import project archive). Without it, an imported package has no snapshots, readings or captures.'],
       ]),
-      p('Dates and time of day apply to every export. Severity and area apply to the traffic map only, because travel times come from Mapbox for each subpath. To export single routes or subpaths, use Export on the Travel times screen.'),
+      p('Dates and time of day apply to every export. Severity and area apply to the traffic map only, because travel times come from Mapbox for each subpath. To export single routes or subpaths, choose them on the Travel times screen, then use Export → Travel times.'),
       p('This manual can be downloaded from the Manual window or the Methods screen as a web page, a PDF or an editable Word document.'),
     ]);
     sec('keyboard', 'Keyboard shortcuts', [
@@ -662,7 +663,7 @@
         'Records: every single reading, with the values of Mapbox beside the calculated ones.',
         'Compare: the previous period, the same days one week earlier, or any other days. Only pairs of the same subpath and time of day are compared.',
         'Import: result files of the Mapbox collector script (LinkTT). Readings that are already in the project are left out, and imported readings stay marked as imported.',
-        'Export: everything in one ZIP, every reading, results per subpath, route lines for GIS, or the format of the collector script.',
+        'Export → Travel times: everything in one ZIP, every reading, results per subpath, route lines for GIS, or the format of the collector script.',
       ]),
       more('How subpaths are combined into routes', [
         ul([

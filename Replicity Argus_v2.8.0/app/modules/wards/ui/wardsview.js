@@ -20,7 +20,6 @@
     const v = $('#view-wards');
     v.append(el('div.vhead', el('h1', 'Wards'), el('span#wdSub.sub', ''), el('div.spacer'),
       el('button#wdCmp.btn', { title: 'Compare the wards ticked in the ranking', onclick: compareWards, disabled: true }, icon('chart', 's16'), 'Compare'),
-      el('button.btn', { title: 'Export the ward analysis', onclick: e => exportMenu(e.currentTarget) }, icon('download', 's16'), 'Export', icon('down', 's14')),
       el('button.btn.ghost.icon', { title: 'Analysis settings (thresholds and index weights)', onclick: () => LD.openSettings() }, icon('sliders'))));
     v.append(el('div#wdFilters'), el('div.lv-prep#wdPrep'));
     v.append(el('div.vbody', el('div.mapwrap', el('div#wdMap', { style: { position: 'absolute', inset: 0 } }), el('div#wdMetric.lv-metric'), el('div#wdLegend.lv-legend')), el('div.panel.lv-panel', el('div#wdPanel.panel-scroll'))));
@@ -202,14 +201,15 @@
     A.modal({ title: 'Compare wards', sub: describeQ(), body, cls: 'lv-cmpm' });
     hourChart(cv, series, { fmt: v => `${(v * 100).toFixed(0)}%` });
   }
-  function exportMenu(anchor) {
+  A.exports.section({ place: 50, icon: 'polygon', title: 'Wards', view: 'wards', items: exportItems });
+  function exportItems(anchor) {
     const run = (kind, o) => LD.runExport(anchor, kind, o);
-    A.menu(anchor, [
+    return [
       { label: 'Ward ranking (CSV)', icon: 'table', onClick: () => run('wards-csv') },
       { label: 'Ward and link workbook (Excel)', icon: 'table', sub: 'Method and settings, ward ranking, hourly profile, links, corrections', onClick: () => run('wards-xlsx') },
       { label: 'Wards with metrics (GeoJSON)', icon: 'polygon', onClick: () => run('wards-geojson') },
       { label: 'Wards with metrics (KML)', icon: 'globe', sub: `Coloured by ${W.metricLabel()}`, onClick: () => run('wards-kml', { metric: W.metric }) },
-    ]);
+    ];
   }
   A.bus.on('project', () => { W.sel = null; W.cmp.clear(); W.fitFor = null; W.data = null; });
   A.bus.on('studyArea', () => { W.fitFor = null; });

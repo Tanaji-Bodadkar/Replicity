@@ -8,7 +8,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { check, T, same, click, by, put, js, answer, say, START, launch: run, runParts } = require('../support/window');
+const { check, T, same, click, by, put, js, answer, say, exportFrom, START, launch: run, runParts } = require('../support/window');
 
 const WORK = process.env.ARGUS_TEST_DIR || fs.mkdtempSync(path.join(os.tmpdir(), 'argus-e2e-tt-'));
 const launch = (part, steps, env) => run(WORK, part, steps, env);
@@ -71,7 +71,7 @@ async function main() {
       put('.modal [data-k=slowPct]', '10'), put('.modal [data-k=consistentPct]', '20'), by('.modal button', '/^Save/'), { wait: 500 }, ...settle, check(same('[data-kpi=consistent] .v', `${all.slow({ slow: 10, share: 20 })} of 4`), 'new limits change the consistently slow subpaths'),
       check(breakdowns, 'the calculations use the new limits'), click('#ttSet'), { wait: 400 }, by('.modal button', '/Reset/'), { wait: 500 }, ...settle, check(same('[data-kpi=consistent] .v', `${all.slow({ slow: 25, share: 50 })} of 4`), 'the defaults are back'),
       // export
-      click('#ttExp'), { wait: 300 }, by('.menu .mi', '/Every reading/'), { wait: 1200 }, click('#ttExp'), { wait: 300 }, by('.menu .mi', '/Everything/'), { wait: 1800 }, { shot: '02-end' },
+      ...exportFrom('Travel times', '/Every reading/'), { wait: 1200 }, ...exportFrom('Travel times', '/Everything/'), { wait: 1800 }, { shot: '02-end' },
       { quit: true },
     ], env);
   };
@@ -121,7 +121,8 @@ async function main() {
     const dir = path.join(WORK, 'linktt'); fs.mkdirSync(dir, { recursive: true });
     const files = [...collectorFiles(ST.readDefs(s.pdir), ST.readings(s.pdir, {}).rows, ST.readGeoms(s.pdir))].filter(([n]) => !/combined/.test(n)).map(([n, parts]) => { const f = path.join(dir, n); fs.writeFileSync(f, typeof parts === 'string' ? parts : [...parts].join('')); return f; });
     return launch('import', [...START, check(`/No snapshots yet/.test(${T('.pcard')})`, 'the card of an empty project says so'), click('.pcard'), { waitFor: 'A.S.project && !A.homeVisible()', timeout: 10000 }, { wait: 400 }, by('.rail-btn', '/Travel/'), { waitFor: "document.querySelector('.tt-empty')", timeout: 10000 }, { wait: 400 }, { shot: '01-empty' },
-      check(`/No travel times yet/.test(${T('.tt-empty')}) && /4 subpaths ready/.test(${T('.tt-empty')}) && document.querySelector('#ttExp').disabled && document.querySelector('#ttCmp').disabled`, 'an empty project explains what to do'),
+      check(`/No travel times yet/.test(${T('.tt-empty')}) && /4 subpaths ready/.test(${T('.tt-empty')}) && document.querySelector('#ttCmp').disabled`, 'an empty project explains what to do'),
+      ...exportFrom('Travel times'), check("(l => l.length === 2 && l[1].classList.contains('disabled') && /no travel times yet/.test(l[1].innerText))([...document.querySelectorAll('.menu .mi')])", 'and has no travel times to export'), { key: 'Escape' }, { wait: 200 },
       click('#ttImp'), { waitFor: "document.querySelector('#ttImpGo')", timeout: 20000 }, { wait: 300 }, { shot: '02-import' }, check(`/New readings/.test(${T('.modal')}) && /Import ${rows.length.toLocaleString('en-IN')} readings|Import [\\d,]+ readings/.test(${T('#ttImpGo')}) && A.tt.stats.readings === 0`, 'the import shows what it found before anything is stored'),
       click('#ttImpGo'), { wait: 1500 }, ...settle, { shot: '03-imported' }, ...kpis(all, 'imported'), check("(m => m.linktt > 0 && !m.mapbox)(A.tt.r.meta.sources)", 'imported readings keep their source'),
       check(`(t => /imported/i.test(t) && /Possibly without live traffic\\s*0\\b/.test(t) && new RegExp('Without congestion level\\\\s*${rows.length}\\\\b').test(t) || t)(${T('[data-card=quality]')})`, 'the data quality card names the import; imported readings have no congestion levels'),
@@ -155,9 +156,9 @@ async function main() {
       js("A.openExport('traveltimes')"), { wait: 900 }, put('.ex-filters select', 'range'), put('.ex-filters input[type=date]', '2020-01-01'), js("const e = document.querySelectorAll('.ex-filters input[type=date]')[1]; e.value = '2020-01-02'; e.dispatchEvent(new Event('change'))"), { wait: 700 },
       check(`/^0 readings/.test(${pv}) && document.querySelector('#exGo').disabled || ${pv}`, 'without readings nothing can be exported'), put('.ex-filters select', 'all'), put('.ex-opts select', 'summary-csv'), { wait: 700 }, ...go,
       js("A.openExport('project')"), { wait: 900 }, ...go,
-      by('.rail-btn', '/Dashboard/'), { waitFor: "document.querySelector('[data-card=traveltimes]')", timeout: 15000 }, { wait: 500 }, click('#dbExpBtn'), { wait: 300 }, { shot: '02-menu' },
-      check("(l => l === '0,0,1,1' || l)([...document.querySelectorAll('.menu .mi')].map(x => +x.classList.contains('disabled')).join())", 'the Dashboard offers the report, not the snapshot tables'),
-      by('.menu .mi', '/Report .HTML/'), { waitFor: "/Report saved.*html/.test(document.body.innerText)", timeout: 20000 }, click('#dbExpBtn'), { wait: 300 }, by('.menu .mi', '/Report .PDF/'), { waitFor: "/Report saved.*pdf/.test(document.body.innerText)", timeout: 30000 }, { wait: 200 },
+      by('.rail-btn', '/Dashboard/'), { waitFor: "document.querySelector('[data-card=traveltimes]')", timeout: 15000 }, { wait: 500 }, ...exportFrom('Dashboard'), { shot: '02-menu' },
+      check("(l => l === '0,0,0,1,1' || l)([...document.querySelectorAll('.menu .mi')].map(x => +x.classList.contains('disabled')).join())", 'the Dashboard offers the report, not the snapshot tables'),
+      by('.menu .mi', '/Report .HTML/'), { waitFor: "/Report saved.*html/.test(document.body.innerText)", timeout: 20000 }, ...exportFrom('Dashboard', '/Report .PDF/'), { waitFor: "/Report saved.*pdf/.test(document.body.innerText)", timeout: 30000 }, { wait: 200 },
       { quit: true },
     ], env);
   };

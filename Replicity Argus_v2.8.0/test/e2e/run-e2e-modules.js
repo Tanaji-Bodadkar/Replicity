@@ -11,7 +11,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { ROOT, check, T, click, js, answer, say, launch, copyApp } = require('../support/window');
+const { ROOT, check, T, click, js, answer, say, exportMenus, launch, copyApp } = require('../support/window');
 
 const WORK = process.env.ARGUS_TEST_DIR || fs.mkdtempSync(path.join(os.tmpdir(), 'argus-e2e-mod-')), LANES = 3;
 const MODS = path.join(ROOT, 'app', 'modules'), json = id => JSON.parse(fs.readFileSync(path.join(MODS, id, 'module.json'), 'utf8'));
@@ -23,6 +23,9 @@ const WORD = 'broken on purpose', STOP = `throw new Error('${WORD}');\n`;
 const edit = (f, fn) => fs.writeFileSync(f, fn(fs.readFileSync(f, 'utf8')));
 const needing = id => { const out = new Set([id]); for (let n = 0; n !== out.size;) { n = out.size; for (const o of IDS) if ((M[o].needs || []).some(x => out.has(x))) out.add(o); } return [...out]; };
 const scripts = m => m.ui.scripts;
+// The sections of the Export button: module, title.
+const EXPORTS = [['exports', 'Whole project'], ['dashboard', 'Dashboard'], ['trafficmap', 'Network'], ['spatial', 'Spatial'], ['hotspots', 'Hotspots'], ['wards', 'Wards'], ['links', 'Links'],
+  ['subpaths', 'Subpaths'], ['extlinks', 'Link sets'], ['captures', 'Capture'], ['validation', 'Validation'], ['traveltimes', 'Travel times']];
 const MAIN = {
   'main.js stops with an error': (dir, m, id) => { const f = path.join(dir, 'main.js'); if (!fs.existsSync(f)) return MAIN['module.json is cut off'](dir, m, id); edit(f, t => t + STOP); return [id]; },
   'the folder is gone': (dir, m, id) => { fs.rmSync(dir, { recursive: true }); return needing(id); },   // others load files of it at the start: module.json, "needs"
@@ -80,6 +83,8 @@ async function main() {
       ...opens('core', "document.querySelector('#settingsBtn').click()", '.settingsm', 'Settings open').map(s => s),
       wipe, js('A.parts.dialog()'), { wait: 300 }, check(`(n => n === ${listed.length + (gone ? 1 : 0)} || n)([...document.querySelectorAll('.partsm .badge.err')].length)`, 'the list of parts shows what is not working or missing'), { shot: '03-parts' }, shut, { wait: 200 },
       ...opens('manual', 'A.openManual()', '.manual', 'the manual opens'),
+      // The Export button offers what the working parts can export.
+      check(`${exportMenus}.then(r => (l => (l === '${EXPORTS.filter(([id]) => ok(id)).map(x => x[1]).sort().join()}' && !r.bad.length) || [l, ...r.bad].join(' | '))(r.list.sort().join()))`, 'Export leaves out only the parts that are not working'),
       ...opens('exports', "A.openExport('xlsx')", '.exportm', 'the export window opens'),
       ...(ok('home') ? opens('home', 'A.newProject()', '.npm', 'New project opens') : []),
       ...opens('captures', 'A.startCapture()', '.overlay .modal', 'Start Capture opens'),

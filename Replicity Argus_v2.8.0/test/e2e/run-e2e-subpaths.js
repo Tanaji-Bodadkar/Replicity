@@ -12,6 +12,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const zlib = require('zlib');
+const { exportFrom } = require('../support/window');
 const { spawn } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -140,6 +141,8 @@ async function main() {
     // Leaving Subpaths brings the Argus links back.
     { eval: `(${btn('#lkPanel button', 'All links')}).click(); 'links'` }, { waitFor: "A.linkData.K.lines.size > 0", timeout: 30000 },
     check("!A.subpaths.active() && A.linkData.K.lines.size > 0", 'All links returns to the Argus links'),
+    { eval: "document.querySelectorAll('.toast').forEach(t => t.remove()); 'toasts cleared'" }, ...exportFrom('Subpaths', '/Summary by subpath/'), { waitFor: "/Saved .*subpaths_summary/.test(document.body.innerText)", timeout: 20000 },
+    check("!A.subpaths.active() && /Saved .*subpaths_summary/.test(document.body.innerText)", 'the Export button saves the subpaths while their list is closed'),
     // The manual explains the feature (Wards and links → Subpaths) and its limitation.
     { eval: "A.openManual('Wards and links'); 'manual'" }, { waitFor: "[...document.querySelectorAll('.modal h3')].some(h => h.textContent === 'Subpaths')", timeout: 10000 },
     check("[...document.querySelectorAll('.modal h3')].some(h => h.textContent === 'Subpaths') && /not travel time, speed or delay/.test(document.querySelector('.modal').textContent)", 'manual has the Subpaths section'),
